@@ -85,8 +85,8 @@
     if(certificateSection)certificateSection.hidden=!['speakathon','power-dressing'].includes(slug);
     document.title=course.title+' | Shalini Rathod Academy';
     const canonicalUrl=updateUrl('lms-course.html',slug);
-    const courseImagePath=slug==='power-dressing'?(window.SR_THEME.assetBase + 'assets/services/power-dressing-cover.webp'):(slug==='power-bundle'||slug==='dining-etiquette')?(window.SR_THEME.assetBase + 'assets/services/course-bundle.webp'):(window.SR_THEME.assetBase + 'assets/services/communication-workshop.webp');
-    const courseImageUrl=new URL(courseImagePath,window.location.href).href;
+    const courseImage=$('#lms-detail-photo');
+    const courseImageUrl=courseImage.src;
     const setMeta=(selector,value)=>document.querySelector(selector)?.setAttribute('content',value);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonicalUrl);
     setMeta('meta[name="description"]',course.description);
@@ -94,7 +94,7 @@
     setMeta('meta[property="og:description"]',course.description);
     setMeta('meta[property="og:url"]',canonicalUrl);
     setMeta('meta[property="og:image"]',courseImageUrl);
-    setMeta('meta[property="og:image:alt"]',course.title+' course preview');
+    setMeta('meta[property="og:image:alt"]',courseImage.alt);
     setMeta('meta[name="twitter:title"]',document.title);
     setMeta('meta[name="twitter:description"]',course.description);
     setMeta('meta[name="twitter:image"]',courseImageUrl);
@@ -122,9 +122,6 @@
       detailMode.hidden=true;
     }
     $('#lms-detail-category').textContent=slug==='speakathon'?'21-DAY COMMUNICATION CHALLENGE':slug==='power-dressing'?'PERSONAL IMAGE & STYLE':slug==='dining-etiquette'?'DINING ETIQUETTE':'COMMUNICATION + STYLE BUNDLE';
-    const image=$('#lms-detail-photo');
-    image.src=courseImagePath;
-    image.alt=course.title+' course preview image';
     $('#lms-syllabus-player')?.setAttribute('href',updateUrl('lms-learn.html',slug));
 
     const courseCheckoutModal = $('.sr-course-checkout-modal');
@@ -268,8 +265,8 @@
       if (!isEnrolled) detailNote.textContent='Self-paced course · Lesson recordings appear as they are published.';
       const takeaways=$('.lms-benefits-grid h2');
       const bonusTitle=$('.lms-bonus-panel h3');
-      if(takeaways)takeaways.innerHTML='Build a more intentional <em>personal style</em>';
-      if(bonusTitle)bonusTitle.textContent='Practical Style Resources';
+      if(takeaways && !takeaways.dataset.pageContentEdited)takeaways.innerHTML='Build a more intentional <em>personal style</em>';
+      if(bonusTitle && !bonusTitle.dataset.pageContentEdited)bonusTitle.textContent='Practical Style Resources';
       const curriculumSection=$('#lms-curriculum-section');
       const curriculumTitle=curriculumSection?.querySelector('.lms-curriculum-grid h2');
       const curriculumDescription=curriculumSection?.querySelector('.lms-curriculum-grid > div > p');
@@ -281,11 +278,11 @@
       if(curriculumDescription)curriculumDescription.textContent='Explore color, cut, fit, body proportion and capsule wardrobe planning. Lesson recordings appear as they are published.';
       if(curriculumNumber)curriculumNumber.textContent=String(total);
       if(curriculumLabel)curriculumLabel.textContent='STYLE TOPICS';
-      if(curriculumAsideTitle)curriculumAsideTitle.textContent='Build a wardrobe with more intention.';
-      if(curriculumAsideCopy)curriculumAsideCopy.textContent='Start with practical lessons on color, fit and versatile wardrobe planning.';
+      if(curriculumAsideTitle && !curriculumAsideTitle.dataset.pageContentEdited)curriculumAsideTitle.textContent='Build a wardrobe with more intention.';
+      if(curriculumAsideCopy && !curriculumAsideCopy.dataset.pageContentEdited)curriculumAsideCopy.textContent='Start with practical lessons on color, fit and versatile wardrobe planning.';
       const reviewSection=document.querySelector('.lms-review-grid')?.closest('section');
       const reviewTitle=reviewSection?.querySelector('.lms-section-heading h2');
-      if(reviewTitle)reviewTitle.innerHTML='Learner <em>Testimonials</em>';
+      if(reviewTitle && !reviewTitle.dataset.pageContentEdited)reviewTitle.innerHTML='Learner <em>Testimonials</em>';
       const styleReviewPeople=[
         {name:'Ananya S.',image:window.SR_THEME.asset("assets/external/793db49e138bad64.webp")},
         {name:'Sana P.',image:window.SR_THEME.asset("assets/external/fdb930b0b66c5823.webp")},
@@ -296,7 +293,7 @@
         if(!person)return;
         const image=review.querySelector('.lms-review-person img');
         const name=review.querySelector('.lms-review-person strong');
-        if(image){image.src=person.image;image.alt='Portrait of '+person.name;}
+        if(image && !image.dataset.pageContentEdited){image.src=person.image;image.alt='Portrait of '+person.name;}
         if(name)name.textContent=person.name;
       });
       const styleTestimonials=[
@@ -305,7 +302,7 @@
         'Used to think I needed a whole new wardrobe to improve my style, but this course changed that. I’ve learnt to style what I already own in ways that feel much more like me.'
       ];
       reviewSection?.querySelectorAll('.lms-review p').forEach((quote,i)=>{
-        if(styleTestimonials[i])quote.textContent=styleTestimonials[i];
+        if(styleTestimonials[i] && !quote.dataset.pageContentEdited)quote.textContent=styleTestimonials[i];
       });
     }
 

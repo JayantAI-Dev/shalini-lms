@@ -1,6 +1,7 @@
 <?php
 /** WordPress integration for the original SR Academy design. */
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/inc/page-content.php';
 
 /** Keep the enrollment checkout out of full-page caches so its mode and nonce stay current. */
 function sr_theme_is_dynamic_checkout_request(): bool {
@@ -119,6 +120,9 @@ function sr_theme_enqueue(): void {
     if (function_exists('sr_lms_live_payment_check_active') && sr_lms_live_payment_check_active()) {
         $config['livePaymentCheck'] = true;
     }
+    if (sr_theme_slug() === 'enroll' && sr_theme_is_coaching_offer()) {
+        $config['packageContent'] = sr_page_content_package_copy(sanitize_key(wp_unslash($_GET['offer'])));
+    }
     wp_add_inline_script('sr-site', 'window.SR_THEME=' . wp_json_encode($config, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) . ';' . <<<'JS'
 window.SR_THEME.url=function(source){const input=new URL(source,'https://sr-source.invalid/');const name=input.pathname.split('/').pop();const target=new URL(this.pages[name]||this.home,location.href);input.searchParams.forEach((value,key)=>target.searchParams.set(key,value));target.hash=input.hash;return target.href;};
 window.SR_THEME.asset=function(path){return this.assetBase+path.replace(/^\/+/, '');};
@@ -132,7 +136,7 @@ JS
         wp_add_inline_script('sr-catalog', 'window.SHALINI_COURSES=' . wp_json_encode($courses, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) . ';', 'before');
     }
     if (sr_theme_slug() === 'enroll' && sr_theme_is_coaching_offer()) {
-        wp_enqueue_script('sr-brochure', sr_theme_asset('assets/js/brochure.js'), ['sr-site'], $version, true);
+        wp_enqueue_script('sr-brochure', sr_theme_asset('assets/js/brochure.js'), ['sr-site'], (string) filemtime(get_template_directory() . '/assets/js/brochure.js'), true);
         $checkout_script = get_template_directory() . '/assets/js/package-checkout.js';
         $checkout_script_version = is_file($checkout_script) ? (string) filemtime($checkout_script) . '-' . substr(hash_file('sha256', $checkout_script), 0, 12) : $version;
         wp_enqueue_script('sr-package-checkout', sr_theme_asset('assets/js/package-checkout.js'), ['sr-site','sr-lms-razorpay-checkout'], $checkout_script_version, true);

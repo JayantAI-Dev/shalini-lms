@@ -65,7 +65,8 @@
 
   const params = new URLSearchParams(window.location.search);
   const offerKey = params.get('offer') === 'style-package' ? 'style-package' : 'comm-package';
-  const offer = offers[offerKey];
+  const copy = window.SR_THEME.packageContent || {};
+  const offer = {...offers[offerKey], ...copy};
   const contactHref = window.SR_THEME.url('contact.html?type=consultation&offer='+encodeURIComponent(offerKey)+'#academy-contact-form');
   const setText = (selector, value) => document.querySelectorAll(selector).forEach((element) => { element.textContent = value; });
   setText('[data-package-discovery-prompt]', offerKey === 'comm-package' ? 'Unsure where to begin refining the way you express yourself?' : 'Not sure which area of your personal style needs attention first?');
@@ -172,11 +173,11 @@
     const heading = card.querySelector('h3');
     const time = card.querySelector('.package-session-time');
     const list = card.querySelector('ul');
-    if (heading) heading.textContent = session.title;
+    if (heading) heading.textContent = copy[`session.${index + 1}.title`] ?? session.title;
     if (time) time.textContent = '◷  ' + session.duration;
-    if (list) list.replaceChildren(...session.bullets.map((bullet) => {
+    if (list) list.replaceChildren(...session.bullets.map((bullet, bulletIndex) => {
       const item = document.createElement('li');
-      item.textContent = bullet;
+      item.textContent = copy[`session.${index + 1}.bullet.${bulletIndex + 1}`] ?? bullet;
       return item;
     }));
   });
@@ -185,12 +186,6 @@
   document.querySelectorAll('[data-package-contact]').forEach((link) => { link.href = contactHref; });
 
   document.querySelectorAll('[data-comparison-plan], [data-discovery-booking]').forEach(button=>button.addEventListener('click', event=>{event.preventDefault();window.location.href=contactHref;}));
-  const heroImage = document.querySelector('[data-package-cover]');
-  if (heroImage) {
-    heroImage.src = (window.SR_THEME.assetBase + 'assets/hero-seated.webp');
-    heroImage.alt = 'Shalini Rathod, image consultant';
-  }
-
   const galleryTrack = document.querySelector('[data-gallery-track]');
   const galleryViewport = document.querySelector('[data-gallery-viewport]');
   const demoKicker = document.querySelector('[data-demo-kicker]');

@@ -108,6 +108,10 @@ function sr_theme_field(string $name, $post_id = false) {
     return function_exists('get_field') ? get_field($name,$post_id) : null;
 }
 function sr_theme_option(string $name, $fallback = '') {
+    if (function_exists('sr_page_content_override')) {
+        $override = sr_page_content_override('site', $name);
+        if ($override !== null) return $override;
+    }
     if (!function_exists('get_field')) return $fallback;
     $value=get_field($name,'option');
     return ($value===null || $value==='') ? $fallback : $value;
@@ -187,7 +191,7 @@ function sr_lms_migrate_catalog_to_course_posts(): array {
     return compact('created','updated');
 }
 function sr_lms_course_post_sync(int $post_id, WP_Post $post, bool $update): void {
-    if (wp_is_post_revision($post_id)||wp_is_post_autosave($post_id)||$post->post_status==='auto-draft'||!function_exists('sr_lms_catalog')) return;
+    if ($post->post_type!=='sr_course'||wp_is_post_revision($post_id)||wp_is_post_autosave($post_id)||$post->post_status==='auto-draft'||!function_exists('sr_lms_catalog')) return;
     $slug=sr_lms_id((string)get_post_meta($post_id,'sr_lms_course_key',true)); $catalog=sr_lms_catalog();
     if (!$slug||!isset($catalog[$slug])) return;
     $catalog[$slug]['title']=sanitize_text_field($post->post_title);
@@ -198,9 +202,12 @@ function sr_lms_course_post_sync(int $post_id, WP_Post $post, bool $update): voi
     $availability=get_post_meta($post_id,'sr_course_availability',true);
     if(in_array($availability,['active','unavailable'],true))$catalog[$slug]['availability']=$availability;
     // Preserve lesson IDs/progress/media. Copy lesson wording only when repeater shape matches the live course.
-    $modules=get_post_meta($post_id,'sr_course_modules',true); $shape_ok=is_array($modules)&&count($modules)===count($catalog[$slug]['modules']);
+    $saved_modules=get_post_meta($post_id,'sr_course_modules',true);
+    $modules=is_array($saved_modules)?$saved_modules:sr_theme_field('sr_course_modules',$post_id);
+    $shape_ok=is_array($modules)&&count($modules)===count($catalog[$slug]['modules']);
     if ($shape_ok) foreach($modules as $mi=>$module) if(!isset($module['lessons'])||count($module['lessons'])!==count($catalog[$slug]['modules'][$mi]['lessons'])){$shape_ok=false;break;}
     if ($shape_ok) foreach($modules as $mi=>$module) { $catalog[$slug]['modules'][$mi]['title']=sanitize_text_field($module['title']??$catalog[$slug]['modules'][$mi]['title']); foreach($module['lessons'] as $li=>$lesson) { $catalog[$slug]['modules'][$mi]['lessons'][$li]['title']=sanitize_text_field($lesson['title']??''); $catalog[$slug]['modules'][$mi]['lessons'][$li]['summary']=sanitize_textarea_field($lesson['summary']??''); $catalog[$slug]['modules'][$mi]['lessons'][$li]['practice']=sanitize_textarea_field($lesson['practice']??''); } }
     update_option('sr_lms_catalog',$catalog,false);
 }
-add_action('save_post_sr_course','sr_lms_course_post_sync',20,3);
+// SCF saves the editor fields on save_post at priority 10.
+add_action('save_post','sr_lms_course_post_sync',20,3);

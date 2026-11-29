@@ -60,9 +60,9 @@
 
       <aside class="learn-outline" id="learn-outline" aria-label="21-day course outline">
         <div class="learn-outline-header">
-          <div><span class="learn-eyebrow" id="learn-course-label">COMMUNICATION COURSE</span><h2>Course lessons</h2></div>
+          <div><span class="learn-eyebrow" id="learn-course-label">COMMUNICATION COURSE</span><h2><?php sr_page_content_text('learn', 'outline.heading'); ?></h2></div>
         </div>
-        <div class="learn-roadmap-progress"><span>YOUR PROGRESS</span><strong id="roadmap-done">0 / 21</strong><div class="learn-roadmap-track"><span id="roadmap-fill"></span></div></div>
+        <div class="learn-roadmap-progress"><span><?php sr_page_content_text('learn', 'outline.progress'); ?></span><strong id="roadmap-done">0 / 21</strong><div class="learn-roadmap-track"><span id="roadmap-fill"></span></div></div>
         <nav class="learn-outline-list" id="outline-list" aria-label="Course lessons"></nav>
       </aside>
       </div>

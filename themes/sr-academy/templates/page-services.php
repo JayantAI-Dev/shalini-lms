@@ -6,9 +6,9 @@
   <main class="services-main" id="services-overview">
     <section class="services-hero" aria-labelledby="services-hero-title">
       <div class="services-hero-copy">
-        <p class="services-eyebrow">IMAGE CONSULTING &amp; COMMUNICATION COACHING</p>
-        <h1 id="services-hero-title">The Art of Speaking <em>Confidently.</em><br />The Power of Looking Your Best.</h1>
-        <p class="services-hero-subtitle">Individual consultations &amp; thoughtfully curated coaching packages to enhance how you communicate, present yourself, and carry your confidence.</p>
+        <p class="services-eyebrow"><?php sr_page_content_text('services', 'services-hero.p.1'); ?></p>
+        <h1 id="services-hero-title"><?php sr_page_content_text('services', 'services-hero.h1.1'); ?></h1>
+        <p class="services-hero-subtitle"><?php sr_page_content_text('services', 'services-hero.p.2'); ?></p>
 
         <div class="services-hero-actions" id="book-session">
           <a class="services-primary-btn booking-trigger" href="<?php echo esc_url(sr_theme_url('contact.html?type=consultation')); ?>" data-booking-offer="comm-call">Book a Session</a>
@@ -34,14 +34,14 @@
       </div>
 
       <div class="services-profile-card" aria-label="Shalini Rathod profile">
-        <img src="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" alt="Shalini Rathod" loading="eager" decoding="async" width="1100" height="1531" />
+        <img <?php sr_page_content_image_attributes('services', 'services-hero.image-hero-seated.1'); ?> loading="eager" decoding="async" width="1100" height="1531" />
         <div class="services-profile-gradient" aria-hidden="true"></div>
         <div class="services-profile-bar">
           <div>
             <strong>Shalini Rathod <span class="services-verified" aria-label="Verified">✓</span></strong>
             <span>Image &amp; Communication Coach</span>
           </div>
-          <span class="services-open-badge">Open for Bookings</span>
+          <span class="services-open-badge"><?php sr_page_content_text('services', 'services-hero.span.1'); ?></span>
         </div>
       </div>
 
@@ -50,8 +50,8 @@
     <section class="services-catalog" aria-labelledby="calls-title">
       <div class="services-catalog-inner">
         <header class="services-learning-intro">
-          <h2>Personalised Guidance &amp; <em>Flexible Learning</em></h2>
-          <p>Choose the guidance, sessions or learning experience that fits your goals.</p>
+          <h2><?php sr_page_content_text('services', 'calls.h2.1'); ?></h2>
+          <p><?php sr_page_content_text('services', 'calls.p.1'); ?></p>
         </header>
         <div class="services-catalog-toolbar" aria-label="Service filters">
           <div class="services-filter-tabs" role="tablist" aria-label="Filter services">
@@ -80,9 +80,9 @@
         <section class="calls-section" data-service-section="calls">
         <div class="calls-heading-row" id="consultations">
           <div class="calls-heading-copy">
-            <p class="calls-kicker">PRIVATE 1:1 SESSIONS</p>
-            <h2 id="calls-title">1:1 <em>Calls</em></h2>
-            <p>Focused single session consultations to address your immediate speaking or styling<br class="calls-desktop-break" /> priorities.</p>
+            <p class="calls-kicker"><?php sr_page_content_text('services', 'calls.p.2'); ?></p>
+            <h2 id="calls-title"><?php sr_page_content_text('services', 'calls.h2.2'); ?></h2>
+            <p><?php sr_page_content_text('services', 'calls.p.3'); ?></p>
           </div>
 
           <div class="calls-heading-controls">
@@ -104,33 +104,33 @@
         <div class="calls-grid calls-carousel" id="calls-card-carousel" data-service-category="calls" aria-label="1:1 consultation cards">
           <article class="call-card" data-search="communication confidence speaking vocal cadence body language presentation meeting">
             <div class="call-card-media">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" src="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" alt="Communication and confidence consultation with a professional speaker" loading="lazy" decoding="async" width="1300" height="515" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-communication-workshop.1'); ?> loading="lazy" decoding="async" width="1300" height="515" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
               </span>
-              <h3 data-duration-copy="30" hidden>Communication Refinement</h3>
-              <h3 data-duration-copy="60">Communication Mastery</h3>
+              <h3 data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.h3.1'); ?></h3>
+              <h3 data-duration-copy="60"><?php sr_page_content_text('services', 'calls.h3.2'); ?></h3>
             </div>
 
             <div class="call-card-body">
-              <p class="call-card-description" data-duration-copy="30" hidden>A focused consultation to identify what’s holding you back and find practical ways to approach your next speaking situation with greater confidence.</p>
-              <p class="call-card-description" data-duration-copy="60">A dedicated session to explore your communication patterns, refine your delivery, and practise expressing yourself with greater intention.</p>
+              <p class="call-card-description" data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.p.4'); ?></p>
+              <p class="call-card-description" data-duration-copy="60"><?php sr_page_content_text('services', 'calls.p.5'); ?></p>
 
               <ul class="call-features" data-duration-list="30" hidden>
-                <li><span class="call-check">✓</span><span>Pinpoint the moments when you struggle to express yourself</span></li>
-                <li><span class="call-check">✓</span><span>Learn techniques suited to your communication style</span></li>
-                <li><span class="call-check">✓</span><span>Identify a clear starting point for improvement</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.1'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.2'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.3'); ?></li>
               </ul>
               <ul class="call-features" data-duration-list="60">
-                <li><span class="call-check">✓</span><span>Explore how your voice, language, and delivery work together</span></li>
-                <li><span class="call-check">✓</span><span>Work through practical speaking scenarios</span></li>
-                <li><span class="call-check">✓</span><span>Take away a personalised framework for ongoing practice</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.4'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.5'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.6'); ?></li>
               </ul>
 
-              <p class="call-ideal" data-duration-ideal="30" hidden><em>Ideal for: Quick prep for a key meeting, speech, or interview.</em></p>
-              <p class="call-ideal" data-duration-ideal="60"><em>Ideal for: Leaders seeking thorough vocal and presence recalibration.</em></p>
+              <p class="call-ideal" data-duration-ideal="30" hidden><?php sr_page_content_text('services', 'calls.p.6'); ?></p>
+              <p class="call-ideal" data-duration-ideal="60"><?php sr_page_content_text('services', 'calls.p.7'); ?></p>
 
               <div class="call-card-divider" aria-hidden="true"></div>
 
@@ -149,33 +149,33 @@
 
           <article class="call-card styling-card" data-search="image styling confidence wardrobe color palette outfits shopping executive looks">
             <div class="call-card-media call-card-media-style">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" src="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" alt="Personal image styling and confidence consultation" loading="lazy" decoding="async" width="1300" height="688" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-styling-consultation.1'); ?> loading="lazy" decoding="async" width="1300" height="688" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
               </span>
-              <h3 data-duration-copy="30" hidden>Focused Styling Consultation</h3>
-              <h3 data-duration-copy="60">Personal Style Consultation</h3>
+              <h3 data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.h3.3'); ?></h3>
+              <h3 data-duration-copy="60"><?php sr_page_content_text('services', 'calls.h3.4'); ?></h3>
             </div>
 
             <div class="call-card-body">
-              <p class="call-card-description" data-duration-copy="30" hidden>Make more intentional style choices with personalised advice.</p>
-              <p class="call-card-description" data-duration-copy="60">Define your signature style with personalised guidance.</p>
+              <p class="call-card-description" data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.p.8'); ?></p>
+              <p class="call-card-description" data-duration-copy="60"><?php sr_page_content_text('services', 'calls.p.9'); ?></p>
 
               <ul class="call-features" data-duration-list="30" hidden>
-                <li><span class="call-check">✓</span><span>Identify the cuts and proportions that work for you</span></li>
-                <li><span class="call-check">✓</span><span>Refine outfit combinations and styling details</span></li>
-                <li><span class="call-check">✓</span><span>Make better use of pieces already in your wardrobe</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.7'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.8'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.9'); ?></li>
               </ul>
               <ul class="call-features" data-duration-list="60">
-                <li><span class="call-check">✓</span><span>Establish a cohesive direction for your personal image</span></li>
-                <li><span class="call-check">✓</span><span>Explore versatile outfit combinations for different occasions</span></li>
-                <li><span class="call-check">✓</span><span>Create a clearer approach to wardrobe additions and accessories</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.10'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.11'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.12'); ?></li>
               </ul>
 
-              <p class="call-ideal" data-duration-ideal="30" hidden><em>For immediate clarity on your style choices.</em></p>
-              <p class="call-ideal" data-duration-ideal="60"><em>For a more cohesive and considered wardrobe.</em></p>
+              <p class="call-ideal" data-duration-ideal="30" hidden><?php sr_page_content_text('services', 'calls.p.10'); ?></p>
+              <p class="call-ideal" data-duration-ideal="60"><?php sr_page_content_text('services', 'calls.p.11'); ?></p>
 
               <div class="call-card-divider" aria-hidden="true"></div>
 
@@ -194,31 +194,31 @@
 
           <article class="call-card styling-card" data-available-duration="60" data-search="personalised colour analysis skin tone undertone contrast colour palette power colours jewellery makeup hair colour guide styling shopping">
             <div class="call-card-media">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" src="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" alt="Communication and confidence consultation with a professional speaker" loading="lazy" decoding="async" width="1300" height="515" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-communication-workshop.1'); ?> loading="lazy" decoding="async" width="1300" height="515" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
               </span>
-              <h3 data-duration-copy="30" hidden>Personalised Colour Analysis Consultation</h3>
-              <h3 data-duration-copy="60">Personalised Colour Analysis Consultation</h3>
+              <h3 data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.h3.5'); ?></h3>
+              <h3 data-duration-copy="60"><?php sr_page_content_text('services', 'calls.h3.6'); ?></h3>
             </div>
 
             <div class="call-card-body">
-              <p class="call-card-description" data-duration-copy="30" hidden>Find the colours that bring out your natural radiance.</p>
-              <p class="call-card-description" data-duration-copy="60">Find the colours that bring out your natural radiance.</p>
+              <p class="call-card-description" data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.p.12'); ?></p>
+              <p class="call-card-description" data-duration-copy="60"><?php sr_page_content_text('services', 'calls.p.13'); ?></p>
 
               <ul class="call-features" data-duration-list="30" hidden>
-                <li><span class="call-check">✓</span><span>Skin Tone, Undertone & Contrast Assessment</span></li>
-                <li><span class="call-check">✓</span><span>Personalised Colour Palette & Power Colours</span></li>
-                <li><span class="call-check">✓</span><span>Jewellery, Makeup & Hair Colour Recommendations</span></li>
-                <li><span class="call-check">✓</span><span>Personalised Colour Guide with Styling & Shopping Tips</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.13'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.14'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.15'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.16'); ?></li>
               </ul>
               <ul class="call-features" data-duration-list="60">
-                <li><span class="call-check">✓</span><span>Skin Tone, Undertone & Contrast Assessment</span></li>
-                <li><span class="call-check">✓</span><span>Personalised Colour Palette & Power Colours</span></li>
-                <li><span class="call-check">✓</span><span>Jewellery, Makeup & Hair Colour Recommendations</span></li>
-                <li><span class="call-check">✓</span><span>Personalised Colour Guide with Styling & Shopping Tips</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.17'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.18'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.19'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.20'); ?></li>
               </ul>
 
               <div class="call-card-divider" aria-hidden="true"></div>
@@ -238,31 +238,31 @@
 
           <article class="call-card styling-card" data-search="personalised occasion styling outfit silhouette recommendations colour jewellery accessory pairing hair makeup special occasion">
             <div class="call-card-media call-card-media-style">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" src="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" alt="Personal image styling and confidence consultation" loading="lazy" decoding="async" width="1300" height="688" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-styling-consultation.1'); ?> loading="lazy" decoding="async" width="1300" height="688" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
               </span>
-              <h3 data-duration-copy="30" hidden>Personalised Occasion Styling</h3>
-              <h3 data-duration-copy="60">Personalised Occasion Styling</h3>
+              <h3 data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.h3.7'); ?></h3>
+              <h3 data-duration-copy="60"><?php sr_page_content_text('services', 'calls.h3.8'); ?></h3>
             </div>
 
             <div class="call-card-body">
-              <p class="call-card-description" data-duration-copy="30" hidden>Feel your most confident and beautiful with a look thoughtfully styled just for your special occasion.</p>
-              <p class="call-card-description" data-duration-copy="60">Feel your most confident and beautiful with a look thoughtfully styled just for your special occasion.</p>
+              <p class="call-card-description" data-duration-copy="30" hidden><?php sr_page_content_text('services', 'calls.p.14'); ?></p>
+              <p class="call-card-description" data-duration-copy="60"><?php sr_page_content_text('services', 'calls.p.15'); ?></p>
 
               <ul class="call-features" data-duration-list="30" hidden>
-                <li><span class="call-check">✓</span><span>Personalised Outfit & Silhouette Recommendations</span></li>
-                <li><span class="call-check">✓</span><span>Colour, Jewellery & Accessory Pairing</span></li>
-                <li><span class="call-check">✓</span><span>Hair & Makeup Direction</span></li>
-                <li><span class="call-check">✓</span><span>A Complete Look Curated for Your Occasion</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.21'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.22'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.23'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.24'); ?></li>
               </ul>
               <ul class="call-features" data-duration-list="60">
-                <li><span class="call-check">✓</span><span>Personalised Outfit & Silhouette Recommendations</span></li>
-                <li><span class="call-check">✓</span><span>Colour, Jewellery & Accessory Pairing</span></li>
-                <li><span class="call-check">✓</span><span>Hair & Makeup Direction</span></li>
-                <li><span class="call-check">✓</span><span>A Complete Look Curated for Your Occasion</span></li>
+                <li><?php sr_page_content_text('services', 'calls.li.25'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.26'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.27'); ?></li>
+                <li><?php sr_page_content_text('services', 'calls.li.28'); ?></li>
               </ul>
 
               <div class="call-card-divider" aria-hidden="true"></div>
@@ -284,9 +284,9 @@
 
         <section class="packages-section" id="packages" data-service-section="packages" aria-labelledby="packages-title">
           <div class="packages-heading">
-            <p class="packages-kicker">FLAGSHIP PROGRAMS</p>
-            <h2 id="packages-title">Signature <em>Packages</em></h2>
-            <p>Private coaching and styling partnerships shaped around your goals, with practical support and tailored materials.</p>
+            <p class="packages-kicker"><?php sr_page_content_text('services', 'packages.p.1'); ?></p>
+            <h2 id="packages-title"><?php sr_page_content_text('services', 'packages.h2.1'); ?></h2>
+            <p><?php sr_page_content_text('services', 'packages.p.2'); ?></p>
           </div>
 
           <div class="packages-grid" data-service-category="packages">
@@ -294,7 +294,7 @@
               <div class="package-card-media package-card-media-canva">
                 <div class="canva-slide-viewport">
                   <div class="confidence-slide-carousel" data-confidence-carousel role="region" aria-label="Speak with Confidence slides" tabindex="0">
-                    <img class="confidence-slide-image" data-confidence-slide src="<?php echo esc_url(sr_theme_asset('assets/speak-with-confidence/slide-01.png')); ?>" alt="Slide 1 of 10: Voice Mastery — Speak with Confidence." width="1920" height="1080" fetchpriority="high" decoding="async">
+                    <img class="confidence-slide-image" data-confidence-slide <?php sr_page_content_image_attributes('services', 'packages.image-slide-01.1'); ?> width="1920" height="1080" fetchpriority="high" decoding="async">
                     <div class="confidence-slide-controls" aria-label="Presentation controls">
                       <button class="confidence-slide-arrow" data-confidence-prev type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.75 5.5 7.25 10l4.5 4.5"></path></svg></button>
                       <button class="confidence-slide-arrow" data-confidence-next type="button" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8.25 5.5 4.5 4.5-4.5 4.5"></path></svg></button>
@@ -305,15 +305,15 @@
               </div>
 
               <div class="package-card-body">
-                <p class="package-description">A 7-week private accelerator to articulate complex ideas, speak off the cuff, and present with quiet authority.</p>
+                <p class="package-description"><?php sr_page_content_text('services', 'packages.p.3'); ?></p>
 
                 <div class="package-includes">
-                  <h4>INCLUDES:</h4>
+                  <h4><?php sr_page_content_text('services', 'packages.h4.1'); ?></h4>
                   <ul>
-                    <li><span class="package-check">✓</span><span>Private 60-minute 1:1 Zoom sessions</span></li>
-                    <li><span class="package-check">✓</span><span>WhatsApp voice feedback + support whenever you need it</span></li>
-                    <li><span class="package-check">✓</span><span>Video speech analysis &amp; drills</span></li>
-                    <li><span class="package-check">✓</span><span>Personalized Executive Speaker Playbook</span></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.1'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.2'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.3'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.4'); ?></li>
                   </ul>
                 </div>
 
@@ -341,7 +341,7 @@
               <div class="package-card-media package-card-media-canva">
                 <div class="canva-slide-viewport">
                   <div class="confidence-slide-carousel" data-confidence-carousel data-slide-directory="<?php echo esc_url(sr_theme_asset('assets/style-transformation')); ?>" data-slide-title="Shalini’s Style Transformation" role="region" aria-label="Shalini’s Style Transformation slides" tabindex="0">
-                    <img class="confidence-slide-image" data-confidence-slide src="<?php echo esc_url(sr_theme_asset('assets/style-transformation/slide-01.png')); ?>" alt="Shalini’s Style Transformation: slide 1 of 10." width="1920" height="1080" loading="lazy" decoding="async">
+                    <img class="confidence-slide-image" data-confidence-slide <?php sr_page_content_image_attributes('services', 'packages.image-slide-01.2'); ?> width="1920" height="1080" loading="lazy" decoding="async">
                     <div class="confidence-slide-controls" aria-label="Presentation controls">
                       <button class="confidence-slide-arrow" data-confidence-prev type="button" aria-label="Previous slide" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.75 5.5 7.25 10l4.5 4.5"></path></svg></button>
                       <button class="confidence-slide-arrow" data-confidence-next type="button" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8.25 5.5 4.5 4.5-4.5 4.5"></path></svg></button>
@@ -352,15 +352,15 @@
               </div>
 
               <div class="package-card-body">
-                <p class="package-description">A bespoke styling partnership to refine your visual identity through six private video consultations and a tailored 28-page Style Booklet.</p>
+                <p class="package-description"><?php sr_page_content_text('services', 'packages.p.4'); ?></p>
 
                 <div class="package-includes">
-                  <h4>INCLUDES:</h4>
+                  <h4><?php sr_page_content_text('services', 'packages.h4.2'); ?></h4>
                   <ul>
-                    <li><span class="package-check">✓</span><span>Private video consultations: face shape, body shape, makeup, formal styling, lifestyle, and open session</span></li>
-                    <li><span class="package-check">✓</span><span>Personalized 28-page Style Booklet</span></li>
-                    <li><span class="package-check">✓</span><span>Guidance tailored to your wardrobe, proportions, and lifestyle</span></li>
-                    <li><span class="package-check">✓</span><span>Custom Style Bible with shopping links, outfit formulas &amp; accessory guidance</span></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.5'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.6'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.7'); ?></li>
+                    <li><?php sr_page_content_text('services', 'packages.li.8'); ?></li>
                   </ul>
                 </div>
 
@@ -401,8 +401,8 @@
               <span class="compare-kicker-dot" aria-hidden="true">·</span>
               <span>CHOOSE YOUR TRANSFORMATION TRACK</span>
             </p>
-            <h2 id="compare-title">Which Offering Is <em>Right for You?</em></h2>
-            <p>Compare time investment, mentorship level, and depth to match your current career milestones.</p>
+            <h2 id="compare-title"><?php sr_page_content_text('services', 'compare.h2.1'); ?></h2>
+            <p><?php sr_page_content_text('services', 'compare.p.1'); ?></p>
           </div>
 
           <div class="compare-table-scroll" role="region" aria-label="Compare Shalini Rathod offerings" tabindex="0">
@@ -469,8 +469,8 @@
               <div class="compare-mobile-card-head">
                 <span class="compare-mobile-number">01</span>
                 <div>
-                  <h3>1:1 Strategic Call</h3>
-                  <p>1 Single Session (30m or 60m)</p>
+                  <h3><?php sr_page_content_text('services', 'compare.h3.1'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'compare.p.2'); ?></p>
                 </div>
               </div>
               <dl class="compare-mobile-list">
@@ -488,8 +488,8 @@
               <div class="compare-mobile-card-head">
                 <span class="compare-mobile-number">02</span>
                 <div>
-                  <h3>Flagship Multi-Session Package</h3>
-                  <p>7 Weekly 1:1 Sessions (7 Weeks)</p>
+                  <h3><?php sr_page_content_text('services', 'compare.h3.2'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'compare.p.3'); ?></p>
                 </div>
               </div>
               <dl class="compare-mobile-list">
@@ -510,21 +510,21 @@
 
         <section class="client-results-section" id="client-results" aria-labelledby="client-results-title">
           <div class="client-results-heading">
-            <p>CLIENT RESULTS</p>
-            <h2 id="client-results-title">Client <em>Experiences</em></h2>
+            <p><?php sr_page_content_text('services', 'client-results.p.1'); ?></p>
+            <h2 id="client-results-title"><?php sr_page_content_text('services', 'client-results.h2.1'); ?></h2>
             <span class="client-results-note">Illustrative stock portraits</span>
           </div>
 
           <div class="client-results-grid">
             <article class="client-result-card">
-              <blockquote>“The PREP framework and pacing drills completely changed how I speak in executive meetings. I recently led our annual board presentation with complete ease.”</blockquote>
+              <blockquote><?php sr_page_content_text('services', 'client-results.blockquote.1'); ?></blockquote>
               <div class="client-result-divider" aria-hidden="true"></div>
               <div class="client-result-meta">
                 <div class="client-result-person">
-                  <img src="<?php echo esc_url(sr_theme_asset('assets/external/5c24a0aafef478c6.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async" />
+                  <img <?php sr_page_content_image_attributes('services', 'client-results.image-5c24a0aafef478c6.1'); ?> loading="lazy" decoding="async" />
                   <div>
-                  <h3>Priyanka Sen</h3>
-                  <p>VP of Product Strategy · Fintech</p>
+                  <h3><?php sr_page_content_text('services', 'client-results.h3.1'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'client-results.p.2'); ?></p>
                   </div>
                 </div>
                 <span class="client-result-outcome">Promoted to VP; Presents confidently to the board</span>
@@ -532,14 +532,14 @@
             </article>
 
             <article class="client-result-card">
-              <blockquote>“The 30-piece capsule wardrobe makes dressing effortless every morning. I felt completely aligned and confident during our Series A pitch.”</blockquote>
+              <blockquote><?php sr_page_content_text('services', 'client-results.blockquote.2'); ?></blockquote>
               <div class="client-result-divider" aria-hidden="true"></div>
               <div class="client-result-meta">
                 <div class="client-result-person">
-                  <img src="<?php echo esc_url(sr_theme_asset('assets/external/3f8333d8dafa28ad.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async" />
+                  <img <?php sr_page_content_image_attributes('services', 'client-results.image-3f8333d8dafa28ad.1'); ?> loading="lazy" decoding="async" />
                   <div>
-                  <h3>Ananya Sharma</h3>
-                  <p>Founder · D2C Brand</p>
+                  <h3><?php sr_page_content_text('services', 'client-results.h3.2'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'client-results.p.3'); ?></p>
                   </div>
                 </div>
                 <span class="client-result-outcome">Replaced an overflowing closet with 30 versatile looks</span>
@@ -547,14 +547,14 @@
             </article>
 
             <article class="client-result-card">
-              <blockquote>“A single 60-minute session helped me pinpoint vocal habits that weakened my delivery and restructure my keynote opening.”</blockquote>
+              <blockquote><?php sr_page_content_text('services', 'client-results.blockquote.3'); ?></blockquote>
               <div class="client-result-divider" aria-hidden="true"></div>
               <div class="client-result-meta">
                 <div class="client-result-person">
-                  <img src="<?php echo esc_url(sr_theme_asset('assets/external/94870d7a18754bdb.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async" />
+                  <img <?php sr_page_content_image_attributes('services', 'client-results.image-94870d7a18754bdb.1'); ?> loading="lazy" decoding="async" />
                   <div>
-                  <h3>Rohit Kulkarni</h3>
-                  <p>Partner · Management Consulting</p>
+                  <h3><?php sr_page_content_text('services', 'client-results.h3.3'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'client-results.p.4'); ?></p>
                   </div>
                 </div>
                 <span class="client-result-outcome">Delivered keynote to 800+ attendees without anxiety</span>
@@ -562,14 +562,14 @@
             </article>
 
             <article class="client-result-card">
-              <blockquote>“Doing 10 minutes each morning eliminated my verbal crutches, and finding my color palette made an instant difference on stage.”</blockquote>
+              <blockquote><?php sr_page_content_text('services', 'client-results.blockquote.4'); ?></blockquote>
               <div class="client-result-divider" aria-hidden="true"></div>
               <div class="client-result-meta">
                 <div class="client-result-person">
-                  <img src="<?php echo esc_url(sr_theme_asset('assets/external/c22dcd9d2bf5e90c.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async" />
+                  <img <?php sr_page_content_image_attributes('services', 'client-results.image-c22dcd9d2bf5e90c.1'); ?> loading="lazy" decoding="async" />
                   <div>
-                  <h3>Dr. Meera Nambiar</h3>
-                  <p>Keynote Speaker · Healthcare</p>
+                  <h3><?php sr_page_content_text('services', 'client-results.h3.4'); ?></h3>
+                  <p><?php sr_page_content_text('services', 'client-results.p.5'); ?></p>
                   </div>
                 </div>
                 <span class="client-result-outcome">Booked 5 international keynote talks</span>
@@ -585,8 +585,8 @@
               <span>15-MINUTE COMPLIMENTARY CALL</span>
             </div>
 
-            <h2 id="discovery-title">Not sure which service is <em>right for you?</em></h2>
-            <p class="discovery-call-copy">Book a 15-minute discovery call directly with Shalini Rathod. We'll discuss<br class="discovery-desktop-break" /> your current goals, assess whether communication coaching, styling, or a<br class="discovery-desktop-break" /> self-learning track fits best, and answer any questions.</p>
+            <h2 id="discovery-title"><?php sr_page_content_text('services', 'discovery.h2.1'); ?></h2>
+            <p class="discovery-call-copy"><?php sr_page_content_text('services', 'discovery.p.1'); ?></p>
 
             <div class="discovery-benefits" aria-label="Discovery call benefits">
               <div class="discovery-benefit">
@@ -610,15 +610,15 @@
           </div>
         </section>
 
-        <p class="services-search-empty" id="services-search-empty" hidden>No matching services found.</p>
+        <p class="services-search-empty" id="services-search-empty" hidden><?php sr_page_content_text('services', 'calls.p.16'); ?></p>
       </div>
     </section>
 
     <section class="services-faq-section" id="faq" aria-labelledby="services-faq-title">
       <div class="services-faq-inner">
         <header class="services-faq-heading">
-          <p>FAQ</p>
-          <h2 id="services-faq-title">Common <em>Questions</em></h2>
+          <p><?php sr_page_content_text('services', 'services-faq.p.1'); ?></p>
+          <h2 id="services-faq-title"><?php sr_page_content_text('services', 'services-faq.h2.1'); ?></h2>
         </header>
 
         <div class="services-faq-list">
@@ -628,7 +628,7 @@
               <svg class="services-faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 12 4.5-4.5 4.5 4.5"/></svg>
             </button>
             <div class="services-faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
-              <p>All 1:1 sessions take place over private Zoom. You will receive a short intake questionnaire in advance so we can focus immediately on your goals.</p>
+              <p><?php sr_page_content_text('services', 'services-faq.p.2'); ?></p>
             </div>
           </article>
 
@@ -638,7 +638,7 @@
               <svg class="services-faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4.5 4.5-4.5"/></svg>
             </button>
             <div class="services-faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden>
-              <p>Choose 30 minutes for quick feedback on an upcoming meeting, pitch, or 3 outfits. Choose 60 minutes for in-depth vocal drills or a full styling diagnostic.</p>
+              <p><?php sr_page_content_text('services', 'services-faq.p.3'); ?></p>
             </div>
           </article>
 
@@ -648,7 +648,7 @@
               <svg class="services-faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4.5 4.5-4.5"/></svg>
             </button>
             <div class="services-faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden>
-              <p>Sessions are typically scheduled once a week. If you’re working towards an upcoming event or deadline, we can also arrange two sessions per week to help you stay on track.</p>
+              <p><?php sr_page_content_text('services', 'services-faq.p.4'); ?></p>
             </div>
           </article>
 
@@ -658,7 +658,7 @@
               <svg class="services-faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4.5 4.5-4.5"/></svg>
             </button>
             <div class="services-faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden>
-              <p>Package fees are non-refundable and non-transferable. Once purchased, a package cannot be refunded or transferred to another person.</p>
+              <p><?php sr_page_content_text('services', 'services-faq.p.5'); ?></p>
             </div>
           </article>
 
@@ -668,7 +668,7 @@
               <svg class="services-faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4.5 4.5-4.5"/></svg>
             </button>
             <div class="services-faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden>
-              <p>Currently, split payments are not available for package sessions. The full package fee must be paid upfront at the time of booking.</p>
+              <p><?php sr_page_content_text('services', 'services-faq.p.6'); ?></p>
             </div>
           </article>
         </div>

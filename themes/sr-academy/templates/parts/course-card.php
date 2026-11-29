@@ -19,7 +19,9 @@ $sr_request_url = sr_theme_url('package-enroll.html' . $sr_course_query);
 ?>
 <article class="learning-card lms-course-tile <?php echo esc_attr($sr_card_class); ?>" data-course="<?php echo esc_attr($sr_slug); ?>" data-category="<?php echo esc_attr($sr_category); ?>" data-search="<?php echo esc_attr($sr_course['title'] . ' ' . $sr_course['description'] . ' ' . implode(' ', $sr_course['tags'] ?? [])); ?>">
     <div class="learning-card-media <?php echo esc_attr($sr_media_class); ?>">
-        <img src="<?php echo esc_url(sr_theme_asset('assets/services/' . $sr_cover)); ?>" alt="<?php echo esc_attr($sr_course['title']); ?>" loading="lazy" decoding="async" width="1400" height="788">
+        <img <?php if (isset(sr_page_content_fields('courses')['cover.' . $sr_slug])) {
+            sr_page_content_image_attributes('courses', 'cover.' . $sr_slug);
+        } else { ?>src="<?php echo esc_url(sr_theme_asset('assets/services/' . $sr_cover)); ?>" alt="<?php echo esc_attr($sr_course['title']); ?>"<?php } ?> loading="lazy" decoding="async" width="1400" height="788">
         <div class="learning-media-gradient" aria-hidden="true"></div>
         <span class="learning-badge<?php echo !$sr_available ? ' learning-badge-coming-soon' : ($sr_category === 'bundle' ? ' learning-badge-bundle' : ''); ?>"><?php echo esc_html($sr_learning_url ? 'Enrolled' : ($sr_available ? $sr_badge : ($sr_coming_soon ? 'Coming Soon' : 'Currently unavailable'))); ?></span>
         <h3><?php echo esc_html($sr_course['title']); ?></h3>

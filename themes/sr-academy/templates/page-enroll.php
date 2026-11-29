@@ -1,5 +1,7 @@
 <?php defined('ABSPATH') || exit;
-if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-content"><?php if (function_exists('sr_lms_render_enrollment')) { sr_lms_render_enrollment(); } else { sr_theme_lms_notice(); } ?></main></div><?php } else { ?>
+if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-content"><?php if (function_exists('sr_lms_render_enrollment')) { sr_lms_render_enrollment(); } else { sr_theme_lms_notice(); } ?></main></div><?php } else {
+$sr_package_cover = 'cover.' . sanitize_key(wp_unslash($_GET['offer']));
+?>
 <main class="package-page-main" id="main-content">
     <section class="package-hero package-page-grid" aria-labelledby="package-hero-title">
       <div class="package-hero-copy">
@@ -7,7 +9,7 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
         <h1 id="package-hero-title" data-package-headline>A More Refined Way to Communicate</h1>
         <div class="package-hero-mobile-visual" aria-hidden="true">
           <div class="package-visual-frame">
-            <img data-package-cover-mobile src="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" alt="" fetchpriority="high" width="1100" height="1531" />
+            <img data-package-cover-mobile <?php sr_page_content_image_attributes('enroll', $sr_package_cover, true); ?> fetchpriority="high" width="1100" height="1531" />
           </div>
         </div>
         <p class="package-hero-description" data-package-description>Private coaching tailored to your needs, whether you want to strengthen your delivery, refine your tone, overcome speaking habits, or feel more at ease in professional settings.</p>
@@ -28,7 +30,7 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
 
       <div class="package-hero-visual">
         <div class="package-visual-frame">
-          <img data-package-cover src="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" alt="Shalini Rathod, image consultant" fetchpriority="high" width="1100" height="1531" />
+          <img data-package-cover <?php sr_page_content_image_attributes('enroll', $sr_package_cover); ?> fetchpriority="high" width="1100" height="1531" />
         </div>
       </div>
     </section>
@@ -166,7 +168,7 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
 
         <section class="package-comparison-section" aria-labelledby="package-comparison-title">
       <div class="package-comparison-inner">
-        <h2 id="package-comparison-title">Select Your Preferred Package</h2>
+        <h2 id="package-comparison-title"><?php sr_page_content_text('enroll', 'comparison.h2.1'); ?></h2>
         <div class="package-comparison-scroll" role="region" aria-label="Communication package inclusions" tabindex="0">
           <table class="package-comparison-table">
             <caption class="package-comparison-caption">Twelve video coaching sessions included across the communication package tiers</caption>
@@ -200,7 +202,7 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
 
     <section class="package-comparison-section package-style-comparison-section" aria-labelledby="package-style-comparison-title">
       <div class="package-comparison-inner">
-        <h2 id="package-style-comparison-title">Select Your Preferred Package</h2>
+        <h2 id="package-style-comparison-title"><?php sr_page_content_text('enroll', 'style-comparison.h2.1'); ?></h2>
         <div class="package-comparison-scroll" role="region" aria-label="Styling package inclusions" tabindex="0">
           <table class="package-comparison-table package-style-comparison-table">
             <caption class="package-comparison-caption">Twelve styling coaching sessions included across the package tiers</caption>
@@ -235,9 +237,9 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
     <section class="package-booklet-section" aria-labelledby="package-booklet-title">
       <div class="package-booklet-intro">
         <div class="package-section-heading package-booklet-heading">
-          <p class="package-page-kicker">CLIENT DELIVERABLE · 28+ PAGES</p>
-          <h2 id="package-booklet-title">📝 Detailed Tailored Style recommendation Booklet</h2>
-          <p class="package-booklet-description">Authored following your 6 video sessions. Browse the 5 sample demo slides below.</p>
+          <p class="package-page-kicker"><?php sr_page_content_text('enroll', 'booklet.p.1'); ?></p>
+          <h2 id="package-booklet-title"><?php sr_page_content_text('enroll', 'booklet.h2.1'); ?></h2>
+          <p class="package-booklet-description"><?php sr_page_content_text('enroll', 'booklet.p.2'); ?></p>
         </div>
         <div class="package-booklet-actions" aria-label="Booklet links">
           <a class="package-booklet-editorial" href="#booklet-demo-panel" data-view-editorial-photo aria-controls="booklet-demo-panel">View Editorial Photo</a>
@@ -266,9 +268,9 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
     <section class="package-testimonials-section" aria-labelledby="package-testimonials-title">
       <div class="package-testimonials-heading">
         <div>
-          <p class="package-page-kicker">CLIENT FEEDBACK</p>
-          <h2 id="package-testimonials-title">What Clients Say</h2>
-          <p class="package-testimonials-note">Portraits are illustrative stock images.</p>
+          <p class="package-page-kicker"><?php sr_page_content_text('enroll', 'testimonials.p.1'); ?></p>
+          <h2 id="package-testimonials-title"><?php sr_page_content_text('enroll', 'testimonials.h2.1'); ?></h2>
+          <p class="package-testimonials-note"><?php sr_page_content_text('enroll', 'testimonials.p.2'); ?></p>
         </div>
         <div class="package-testimonials-rating" aria-label="Rated 4.98 out of 5 by over 210 clients">
           <span aria-hidden="true">★★★★★</span>
@@ -277,44 +279,44 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
       </div>
       <div class="package-testimonials-grid">
         <article class="package-testimonial-card" data-package-testimonial-offer="style-package">
-          <blockquote>“The Body Shape and Face Shape sessions were revelations. I finally understood why certain blazers made me look boxy. The 28-page Booklet is my permanent reference.”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.1'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/c3fe6b388a45fba0.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Priya Menon</strong><span>VP of Product · Bangalore</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-c3fe6b388a45fba0.1'); ?> loading="lazy" decoding="async"><div><strong>Priya Menon</strong><span>VP of Product · Bangalore</span></div></div>
             <span class="package-testimonial-tag">SAVED 25 MIN EVERY MORNING</span>
           </div>
         </article>
         <article class="package-testimonial-card" data-package-testimonial-offer="style-package">
-          <blockquote>“In the Open Styling session, Shalini helped me restyle 15 dilemma pieces into 20 fresh outfits without spending a rupee. Invaluable guidance.”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.2'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/6b998776885cda90.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Ananya Sharma</strong><span>Founder · Mumbai</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-6b998776885cda90.1'); ?> loading="lazy" decoding="async"><div><strong>Ananya Sharma</strong><span>Founder · Mumbai</span></div></div>
             <span class="package-testimonial-tag">RESTYLED EXISTING CLOSET</span>
           </div>
         </article>
         <article class="package-testimonial-card" data-package-testimonial-offer="style-package">
-          <blockquote>“I used to buy clothes I loved, but often struggled to put together outfits that felt right on me. The sessions helped me understand what actually works for my proportions and personal style.”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.3'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/45c01085909285a0.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Dr. Rohini K.</strong><span>Neurosurgeon &amp; Speaker · Delhi</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-45c01085909285a0.1'); ?> loading="lazy" decoding="async"><div><strong>Dr. Rohini K.</strong><span>Neurosurgeon &amp; Speaker · Delhi</span></div></div>
             <span class="package-testimonial-tag">EFFORTLESS STAGE PRESENCE</span>
           </div>
         </article>
         <article class="package-testimonial-card" data-package-testimonial-offer="comm-package" hidden>
-          <blockquote>“Shalini taught me how to structure my thoughts, handle interruptions, and speak with authority. I now lead meetings with much greater clarity.”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.4'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/94870d7a18754bdb.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Rohan Mehta</strong><span>VP, Strategy &amp; Operations</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-94870d7a18754bdb.1'); ?> loading="lazy" decoding="async"><div><strong>Rohan Mehta</strong><span>VP, Strategy &amp; Operations</span></div></div>
             <span class="package-testimonial-tag">LEADERSHIP COMMUNICATION</span>
           </div>
         </article>
         <article class="package-testimonial-card" data-package-testimonial-offer="comm-package" hidden>
-          <blockquote>“From investor pitches to difficult negotiations, Shalini helped me with practical techniques for persuasion, storytelling, and handling objections… really wonderful!”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.5'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/928a95bbb4dc2f12.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Arjun Malhotra</strong><span>Founder &amp; CEO</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-928a95bbb4dc2f12.1'); ?> loading="lazy" decoding="async"><div><strong>Arjun Malhotra</strong><span>Founder &amp; CEO</span></div></div>
             <span class="package-testimonial-tag">PITCHING &amp; NEGOTIATION</span>
           </div>
         </article>
         <article class="package-testimonial-card" data-package-testimonial-offer="comm-package" hidden>
-          <blockquote>“I learnt to speak spontaneously, eliminate filler words, and make my presentations more impactful! Huge shout-out to her!”</blockquote>
+          <blockquote><?php sr_page_content_text('enroll', 'testimonials.blockquote.6'); ?></blockquote>
           <div class="package-testimonial-meta">
-            <div class="package-testimonial-person"><img src="<?php echo esc_url(sr_theme_asset('assets/external/f0abf997ee4a8d89.webp')); ?>" alt="Illustrative stock portrait" loading="lazy" decoding="async"><div><strong>Karan Bhatia</strong><span>Director, Management Consulting</span></div></div>
+            <div class="package-testimonial-person"><img <?php sr_page_content_image_attributes('enroll', 'testimonials.image-f0abf997ee4a8d89.1'); ?> loading="lazy" decoding="async"><div><strong>Karan Bhatia</strong><span>Director, Management Consulting</span></div></div>
             <span class="package-testimonial-tag">PRESENTATION IMPACT</span>
           </div>
         </article>
@@ -374,25 +376,25 @@ if (!sr_theme_is_coaching_offer()) { ?><div class="lms-shell"><main id="main-con
     <section class="package-faq-section" id="package-faq" aria-labelledby="package-faq-title">
       <div class="package-faq-inner">
         <div class="package-faq-heading">
-          <p class="package-page-kicker">QUESTIONS</p>
-          <h2 id="package-faq-title">Frequently Asked Questions</h2>
+          <p class="package-page-kicker"><?php sr_page_content_text('enroll', 'faq.p.1'); ?></p>
+          <h2 id="package-faq-title"><?php sr_page_content_text('enroll', 'faq.h2.1'); ?></h2>
         </div>
         <div class="package-faq-list">
           <details class="package-faq-item">
-            <summary>How do the 1:1 Video sessions work?</summary>
-            <p>Each session is conducted 1-on-1 over private HD Zoom. Shalini conducts optical lighting checks, silhouette mapping, and live wardrobe reviews interactively on camera.</p>
+            <summary><?php sr_page_content_text('enroll', 'faq.summary.1'); ?></summary>
+            <p><?php sr_page_content_text('enroll', 'faq.p.2'); ?></p>
           </details>
           <details class="package-faq-item">
-            <summary>What if I have questions before booking?</summary>
-            <p>You can book a free 15-minute Discovery Call directly on this page to discuss your goals with Shalini with zero sales pressure.</p>
+            <summary><?php sr_page_content_text('enroll', 'faq.summary.2'); ?></summary>
+            <p><?php sr_page_content_text('enroll', 'faq.p.3'); ?></p>
           </details>
           <details class="package-faq-item">
-            <summary>Can I reschedule sessions if my schedule changes?</summary>
-            <p>Yes, you have full flexibility to schedule the video sessions, with free rescheduling up to 24 hours in advance.</p>
+            <summary><?php sr_page_content_text('enroll', 'faq.summary.3'); ?></summary>
+            <p><?php sr_page_content_text('enroll', 'faq.p.4'); ?></p>
           </details>
           <details class="package-faq-item">
-            <summary>Are package/single sessions refundable or transferable?</summary>
-            <p>Package fees are non-refundable and non-transferable. Once purchased, the package cannot be refunded or transferred to another person.</p>
+            <summary><?php sr_page_content_text('enroll', 'faq.summary.4'); ?></summary>
+            <p><?php sr_page_content_text('enroll', 'faq.p.5'); ?></p>
           </details>
         </div>
       </div>
