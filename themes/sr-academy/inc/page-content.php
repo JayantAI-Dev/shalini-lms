@@ -99,6 +99,48 @@ function sr_page_content_admin_url(string $page = 'home'): string {
     return add_query_arg(['page'=>'sr-page-content', 'content_page'=>$page], admin_url('admin.php'));
 }
 
+function sr_page_content_page_for_post(WP_Post $post): string {
+    if ($post->post_type !== 'page' || in_array($post->post_status, ['auto-draft', 'trash'], true)) return '';
+    if (get_option('show_on_front') === 'page' && (int) get_option('page_on_front') === $post->ID) return 'home';
+    $slug = $post->post_name;
+    return $slug !== 'site' && isset(sr_page_content_pages()[$slug]) ? $slug : '';
+}
+
+function sr_page_content_uses_alternative_layout(string $page, int $post_id): bool {
+    return in_array($page, ['about', 'services', 'contact', 'courses'], true)
+        && function_exists('get_field') && get_field('sr_page_layout_mode', $post_id) === 'editable'
+        && (get_field('sr_hero_title', $post_id) || get_field('sr_page_sections', $post_id));
+}
+
+function sr_page_content_settings_url(WP_Post $post): string {
+    $url = get_edit_post_link($post->ID, 'raw');
+    return $url ? add_query_arg('sr_page_settings', '1', $url) : '';
+}
+
+add_action('load-post.php', static function (): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || isset($_GET['sr_page_settings'])) return;
+    if (isset($_GET['action']) && $_GET['action'] !== 'edit') return;
+    if (!isset($_GET['post']) || !is_string($_GET['post'])) return;
+    $post_id = absint($_GET['post']);
+    if (!$post_id || !current_user_can('edit_pages') || !current_user_can('edit_post', $post_id)) return;
+    $post = get_post($post_id);
+    if (!$post) return;
+    $page = sr_page_content_page_for_post($post);
+    if (!$page || sr_page_content_uses_alternative_layout($page, $post_id)) return;
+
+    wp_safe_redirect(sr_page_content_admin_url($page));
+    exit;
+});
+
+add_filter('page_row_actions', static function (array $actions, WP_Post $post): array {
+    if (!isset($actions['edit']) || !current_user_can('edit_pages')) return $actions;
+    $page = sr_page_content_page_for_post($post);
+    if ($page && !sr_page_content_uses_alternative_layout($page, $post->ID)) {
+        $actions['sr_page_settings'] = '<a href="' . esc_url(sr_page_content_settings_url($post)) . '">Page settings</a>';
+    }
+    return $actions;
+}, 10, 2);
+
 add_action('admin_menu', static function (): void {
     $screen = add_menu_page('Academy Page Content', 'Page Content', 'edit_pages', 'sr-page-content', 'sr_page_content_editor', 'dashicons-edit-page', 21);
     add_action('admin_enqueue_scripts', static function (string $hook) use ($screen): void {
@@ -123,6 +165,8 @@ function sr_page_content_editor(): void {
     $pages = sr_page_content_pages();
     $page = isset($_GET['content_page']) && is_string($_GET['content_page']) ? sanitize_key(wp_unslash($_GET['content_page'])) : 'home';
     if (!isset($pages[$page])) $page = 'home';
+    $post = $page === 'home' && get_option('show_on_front') === 'page' ? get_post((int) get_option('page_on_front')) : get_page_by_path($page);
+    $settings_url = $post && sr_page_content_page_for_post($post) === $page ? sr_page_content_settings_url($post) : '';
     $fields = sr_page_content_fields($page);
     $values = sr_page_content_values($page);
     $sections = [];
@@ -141,16 +185,14 @@ function sr_page_content_editor(): void {
         <h2><?php echo esc_html($pages[$page][0]); ?></h2>
         <p>
             <a href="<?php echo esc_url(home_url($pages[$page][1])); ?>" target="_blank" rel="noopener">View published page ↗</a>
+            <?php if ($settings_url) { ?> · <a href="<?php echo esc_url($settings_url); ?>">Page settings</a><?php } ?>
             <?php if ($page === 'enroll') { ?>
                 · <a href="<?php echo esc_url(home_url('/enroll/?offer=style-package')); ?>" target="_blank" rel="noopener">View Style Package ↗</a>
             <?php } ?>
         </p>
-        <?php if (in_array($page, ['about', 'services', 'contact', 'courses'], true) && function_exists('get_field')) {
-            $post = get_page_by_path($page);
-            if ($post && get_field('sr_page_layout_mode', $post->ID) === 'editable') { ?>
-                <div class="notice notice-warning"><p>This page uses its alternative WordPress layout. Edit that content under <a href="<?php echo esc_url(get_edit_post_link($post->ID, 'raw')); ?>">Pages</a>. The fields here update its designed layout.</p></div>
-            <?php }
-        } ?>
+        <?php if ($settings_url && sr_page_content_uses_alternative_layout($page, $post->ID)) { ?>
+            <div class="notice notice-warning"><p>This page uses its alternative WordPress layout. Edit that content under <a href="<?php echo esc_url($settings_url); ?>">Page settings</a>. The fields here update its designed layout.</p></div>
+        <?php } ?>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="sr-page-content-editor">
             <input type="hidden" name="action" value="sr_save_page_content">
             <input type="hidden" name="content_page" value="<?php echo esc_attr($page); ?>">
