@@ -123,6 +123,28 @@ if (appearanceCarousel && appearancePrev && appearanceNext && appearanceDots.len
   updateCarouselState();
 }
 
+document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
+  const slides = Array.from(carousel.querySelectorAll('.tedx-testimonial'));
+  if (slides.length < 2) return;
+  const controls = carousel.querySelector('[data-testimonial-controls]');
+  const count = carousel.querySelector('[data-testimonial-count]');
+  let active = 0;
+
+  const show = () => {
+    slides.forEach((slide, index) => { slide.hidden = index !== active; });
+    count.textContent = `Testimonial ${active + 1} of ${slides.length}`;
+  };
+
+  controls.querySelectorAll('[data-testimonial-direction]').forEach(button => {
+    button.addEventListener('click', () => {
+      active = (active + Number(button.dataset.testimonialDirection) + slides.length) % slides.length;
+      show();
+    });
+  });
+  controls.hidden = false;
+  show();
+});
+
 // Flagship service cards carousel: keep the desktop three-card layout while
 // making the fourth card reachable with the same arrows and position dots.
 const servicesCarousel = document.querySelector('#flagship-services');

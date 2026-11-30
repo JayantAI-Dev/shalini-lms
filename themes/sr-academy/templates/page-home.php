@@ -170,16 +170,31 @@
       <p><?php sr_page_content_text('home', 'tedx-coaching.p.2'); ?></p>
       <button class="btn tedx-coaching-cta" type="button" data-tedx-open>Enquire about TEDx coaching <svg aria-hidden="true" class="icon icon-arrow-right" viewBox="0 0 20 20"><path d="M3.5 10h13M11 4.5 16.5 10 11 15.5"></path></svg></button>
     </div>
-    <article class="tedx-testimonial">
-      <div class="tedx-testimonial-portrait">
-        <img <?php sr_page_content_image_attributes('home', 'tedx-coaching.image-priya-munjal-tedx.1'); ?> loading="lazy" decoding="async" width="1122" height="1402">
+    <?php $tedx_testimonials = [
+      ['tedx-coaching.image-priya-munjal-tedx.1', 'tedx-coaching.blockquote.1', 'tedx-coaching.p.3', 1122, 1402],
+      ['tedx-coaching.image-pranav-shah', 'tedx-coaching.pranav-quote', 'tedx-coaching.pranav-attribution', 1448, 1086],
+    ]; ?>
+    <div class="tedx-testimonial-carousel" data-tedx-testimonials role="group" aria-label="TEDx coaching testimonials">
+      <div class="tedx-testimonial-controls" data-testimonial-controls hidden>
+        <span class="tedx-testimonial-count" data-testimonial-count role="status"></span>
+        <button type="button" data-testimonial-direction="-1" aria-label="Previous testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">←</span></button>
+        <button type="button" data-testimonial-direction="1" aria-label="Next testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">→</span></button>
       </div>
-      <div class="tedx-testimonial-copy">
-        <span class="tedx-testimonial-quote-mark" aria-hidden="true">“</span>
-        <blockquote><?php sr_page_content_text('home', 'tedx-coaching.blockquote.1'); ?></blockquote>
-        <p class="tedx-testimonial-attribution"><?php sr_page_content_text('home', 'tedx-coaching.p.3'); ?></p>
+      <div class="tedx-testimonial-slides" id="tedx-testimonial-slides">
+        <?php foreach ($tedx_testimonials as [$photo, $quote, $attribution, $width, $height]) { ?>
+          <article class="tedx-testimonial">
+            <div class="tedx-testimonial-portrait">
+              <img <?php sr_page_content_image_attributes('home', $photo); ?> loading="lazy" decoding="async" width="<?php echo (int) $width; ?>" height="<?php echo (int) $height; ?>">
+            </div>
+            <div class="tedx-testimonial-copy">
+              <span class="tedx-testimonial-quote-mark" aria-hidden="true">“</span>
+              <blockquote><?php sr_page_content_text('home', $quote); ?></blockquote>
+              <p class="tedx-testimonial-attribution"><?php sr_page_content_text('home', $attribution); ?></p>
+            </div>
+          </article>
+        <?php } ?>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 <div class="tedx-enquiry-modal" id="tedx-enquiry-modal" hidden aria-hidden="true">

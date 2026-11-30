@@ -9174,6 +9174,14 @@ body.services-page .curated-canva-carousel__dot[aria-current="true"] {
 .home-page .tedx-coaching-cta:focus-visible,.tedx-enquiry-modal :focus-visible{outline:3px solid #8bbf75;outline-offset:3px}
 .home-page .tedx-coaching-cta .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .home-page .tedx-coaching-copy .tedx-coaching-cta{margin-top:24px}
+.home-page .tedx-testimonial-carousel{min-width:0}
+.home-page .tedx-testimonial-slides{display:grid;gap:16px}
+.home-page .tedx-testimonial-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.home-page .tedx-testimonial-controls[hidden],.home-page .tedx-testimonial[hidden]{display:none}
+.home-page .tedx-testimonial-count{margin-right:5px;color:#e1f0e4;font-size:13px;font-variant-numeric:tabular-nums}
+.home-page .tedx-testimonial-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d7efcb;border-radius:50%;background:#e6f3d9;color:#173d31;font-size:22px;line-height:1;cursor:pointer}
+.home-page .tedx-testimonial-controls button:hover{background:#f4faee}
+.home-page .tedx-testimonial-controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .home-page .tedx-testimonial{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;overflow:hidden;border:1px solid #dbe9d8;border-radius:18px;background:#fff;color:#20372d;box-shadow:0 18px 50px #0d2b2040}
 .home-page .tedx-testimonial-portrait{display:grid;place-items:center;background:#000}
 .home-page .tedx-testimonial-portrait img{display:block;width:100%;height:auto}
@@ -9209,7 +9217,7 @@ body.services-page .curated-canva-carousel__dot[aria-current="true"] {
 body.tedx-enquiry-open{overflow:hidden}
 @media (max-width: 900px) {
   .home-page .tedx-coaching-inner{grid-template-columns:minmax(0,1fr);align-items:start;gap:26px}
-  .home-page .tedx-testimonial{width:min(100%,680px)}
+  .home-page .tedx-testimonial-carousel{width:min(100%,680px)}
 }
 
 @media (max-width: 700px) {
