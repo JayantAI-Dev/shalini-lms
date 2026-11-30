@@ -176,7 +176,8 @@
     ]; ?>
     <div class="tedx-testimonial-carousel" data-tedx-testimonials role="group" aria-label="TEDx coaching testimonials">
       <div class="tedx-testimonial-controls" data-testimonial-controls hidden>
-        <span class="tedx-testimonial-count" data-testimonial-count role="status"></span>
+        <span class="tedx-testimonial-count" data-testimonial-count aria-live="off"></span>
+        <button type="button" class="tedx-testimonial-rotation" data-testimonial-rotation aria-controls="tedx-testimonial-slides">Pause</button>
         <button type="button" data-testimonial-direction="-1" aria-label="Previous testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">←</span></button>
         <button type="button" data-testimonial-direction="1" aria-label="Next testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">→</span></button>
       </div>

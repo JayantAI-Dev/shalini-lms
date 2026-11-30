@@ -128,21 +128,73 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
   if (slides.length < 2) return;
   const controls = carousel.querySelector('[data-testimonial-controls]');
   const count = carousel.querySelector('[data-testimonial-count]');
+  const rotation = carousel.querySelector('[data-testimonial-rotation]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
+  let rotating = !reducedMotion.matches;
+  let inView = !('IntersectionObserver' in window);
+  let hovered = false;
+  let timer;
 
   const show = () => {
-    slides.forEach((slide, index) => { slide.hidden = index !== active; });
+    slides.forEach((slide, index) => {
+      const inactive = index !== active;
+      slide.inert = inactive;
+      slide.setAttribute('aria-hidden', String(inactive));
+    });
     count.textContent = `Testimonial ${active + 1} of ${slides.length}`;
+  };
+
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (rotating && inView && !hovered && !document.hidden) {
+      timer = window.setTimeout(() => {
+        active = (active + 1) % slides.length;
+        count.setAttribute('aria-live', 'off');
+        show();
+        schedule();
+      }, 18000);
+    }
+  };
+
+  const setRotation = enabled => {
+    rotating = enabled;
+    rotation.textContent = enabled ? 'Pause' : 'Play';
+    rotation.setAttribute('aria-label', enabled ? 'Pause testimonial rotation' : 'Play testimonial rotation');
+    schedule();
   };
 
   controls.querySelectorAll('[data-testimonial-direction]').forEach(button => {
     button.addEventListener('click', () => {
+      setRotation(false);
       active = (active + Number(button.dataset.testimonialDirection) + slides.length) % slides.length;
+      count.setAttribute('aria-live', 'polite');
       show();
     });
   });
+  rotation.addEventListener('click', () => setRotation(!rotating));
+  carousel.addEventListener('focusin', event => {
+    if (event.target !== rotation) setRotation(false);
+  });
+  carousel.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovered = true; schedule(); }
+  });
+  carousel.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') { hovered = false; schedule(); }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', event => { if (event.matches) setRotation(false); });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, {threshold: 0.15});
+    observer.observe(carousel);
+  }
+  carousel.classList.add('is-enhanced');
   controls.hidden = false;
   show();
+  setRotation(rotating);
 });
 
 // Flagship service cards carousel: keep the desktop three-card layout while
