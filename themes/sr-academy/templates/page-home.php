@@ -175,12 +175,6 @@
       ['tedx-coaching.image-pranav-shah', 'tedx-coaching.pranav-quote', 'tedx-coaching.pranav-attribution', 1448, 1086],
     ]; ?>
     <div class="tedx-testimonial-carousel" data-tedx-testimonials role="group" aria-label="TEDx coaching testimonials">
-      <div class="tedx-testimonial-controls" data-testimonial-controls hidden>
-        <span class="tedx-testimonial-count" data-testimonial-count aria-live="off"></span>
-        <button type="button" class="tedx-testimonial-rotation" data-testimonial-rotation aria-controls="tedx-testimonial-slides">Pause</button>
-        <button type="button" data-testimonial-direction="-1" aria-label="Previous testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">←</span></button>
-        <button type="button" data-testimonial-direction="1" aria-label="Next testimonial" aria-controls="tedx-testimonial-slides"><span aria-hidden="true">→</span></button>
-      </div>
       <div class="tedx-testimonial-slides" id="tedx-testimonial-slides">
         <?php foreach ($tedx_testimonials as [$photo, $quote, $attribution, $width, $height]) { ?>
           <article class="tedx-testimonial">
@@ -194,6 +188,15 @@
             </div>
           </article>
         <?php } ?>
+      </div>
+      <div class="tedx-testimonial-controls" data-testimonial-controls hidden>
+        <span class="tedx-testimonial-status" data-testimonial-count aria-live="off"></span>
+        <div class="tedx-testimonial-dots" role="group" aria-label="Choose a testimonial">
+          <?php foreach ($tedx_testimonials as $index => $testimonial) { ?>
+            <button type="button" class="tedx-testimonial-dot" data-testimonial-slide="<?php echo (int) $index; ?>" aria-label="<?php echo esc_attr(sprintf('Show testimonial %d of %d', $index + 1, count($tedx_testimonials))); ?>" aria-controls="tedx-testimonial-slides"></button>
+          <?php } ?>
+        </div>
+        <button type="button" class="tedx-testimonial-rotation" data-testimonial-rotation aria-controls="tedx-testimonial-slides">Pause</button>
       </div>
     </div>
   </div>

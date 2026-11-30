@@ -9163,34 +9163,38 @@ body.services-page .curated-canva-carousel__dot[aria-current="true"] {
 
 /* TEDx coaching enquiry section and accessible lead form. */
 .home-page .tedx-coaching-section{padding:68px 24px;background:linear-gradient(120deg,#173d31 0%,#205c45 100%);color:#fff}
-.home-page .tedx-coaching-inner{width:min(1248px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:42px}
-.home-page .tedx-coaching-copy{max-width:680px}
+.home-page .tedx-coaching-inner{width:min(960px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:32px}
+.home-page .tedx-coaching-copy{max-width:680px;text-align:center}
 .home-page .tedx-coaching-kicker{margin:0 0 12px;color:#bce4b8;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:1.5px;text-transform:uppercase}
 .home-page .tedx-coaching-copy h2,.tedx-enquiry-dialog h2{margin:0 0 14px;color:inherit;font-size:clamp(30px,4vw,48px);font-weight:750;line-height:1.08;letter-spacing:-1.5px}
 .home-page .tedx-coaching-copy h2 em,.tedx-enquiry-dialog h2 em{color:#b8dfaa;font-style:normal}
-.home-page .tedx-coaching-copy>p:last-child{max-width:680px;margin:0;color:#e0ece5;font-size:17px;line-height:1.65}
+.home-page .tedx-coaching-copy>p:not(.tedx-coaching-kicker){margin:0;color:#e0ece5;font-size:17px;line-height:1.65}
 .home-page .tedx-coaching-cta{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:15px 24px;border:1px solid #d7efcb;border-radius:10px;background:#e6f3d9;color:#173d31;font-size:15px;font-weight:750;text-decoration:none;cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
 .home-page .tedx-coaching-cta:hover{transform:translateY(-2px);background:#f1f8e9;box-shadow:0 12px 30px #0e2c2050;color:#173d31}
 .home-page .tedx-coaching-cta:focus-visible,.tedx-enquiry-modal :focus-visible{outline:3px solid #8bbf75;outline-offset:3px}
 .home-page .tedx-coaching-cta .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .home-page .tedx-coaching-copy .tedx-coaching-cta{margin-top:24px}
-.home-page .tedx-testimonial-carousel{min-width:0}
+.home-page .tedx-testimonial-carousel{width:100%;min-width:0}
 .home-page .tedx-testimonial-slides{display:grid;gap:16px}
 .home-page .tedx-testimonial-carousel.is-enhanced .tedx-testimonial{grid-area:1/1}
 .home-page .tedx-testimonial-carousel.is-enhanced .tedx-testimonial[aria-hidden="true"]{visibility:hidden}
-.home-page .tedx-testimonial-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.home-page .tedx-testimonial-controls{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}
 .home-page .tedx-testimonial-controls[hidden]{display:none}
-.home-page .tedx-testimonial-count{margin-right:5px;color:#e1f0e4;font-size:13px;font-variant-numeric:tabular-nums}
-.home-page .tedx-testimonial-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d7efcb;border-radius:50%;background:#e6f3d9;color:#173d31;font-size:22px;line-height:1;cursor:pointer}
-.home-page .tedx-testimonial-controls button:hover{background:#f4faee}
-.home-page .tedx-testimonial-controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.home-page .tedx-testimonial-controls .tedx-testimonial-rotation{width:auto;min-width:62px;padding-inline:10px;font-size:13px;font-weight:750}
-.home-page .tedx-testimonial{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;overflow:hidden;border:1px solid #dbe9d8;border-radius:18px;background:#fff;color:#20372d;box-shadow:0 18px 50px #0d2b2040}
-.home-page .tedx-testimonial-portrait{display:grid;place-items:center;min-width:0;padding:12px 0 12px 12px}
+.home-page .tedx-testimonial-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home-page .tedx-testimonial-dots{grid-column:2;display:flex;align-items:center}
+.home-page .tedx-testimonial-controls button{display:grid;place-items:center;min-height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#e1f0e4;cursor:pointer}
+.home-page .tedx-testimonial-controls button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.home-page .tedx-testimonial-dot{width:44px}
+.home-page .tedx-testimonial-dot::before{content:"";width:9px;height:9px;border:1px solid #c2dec9;border-radius:50%}
+.home-page .tedx-testimonial-dot[aria-current="true"]::before{background:#e6f3d9;border-color:#e6f3d9}
+.home-page .tedx-testimonial-rotation{justify-self:end;font-size:12px;font-weight:650;min-width:44px}
+.home-page .tedx-testimonial-rotation:hover{text-decoration:underline}
+.home-page .tedx-testimonial{display:grid;grid-template-columns:minmax(0, .38fr) minmax(0, .62fr);align-items:center;gap:clamp(18px,4vw,40px);padding:clamp(16px,3vw,30px);overflow:hidden;border:1px solid #dbe9d8;border-radius:18px;background:#fff;color:#20372d;box-shadow:0 18px 50px #0d2b2040}
+.home-page .tedx-testimonial-portrait{display:grid;place-items:center;min-width:0}
 .home-page .tedx-testimonial-portrait img{display:block;width:100%;height:auto;border-radius:10px}
-.home-page .tedx-testimonial-copy{position:relative;padding:22px 20px}
-.home-page .tedx-testimonial-quote-mark{display:block;height:27px;color:#5c8d56;font-family:Georgia,serif;font-size:54px;line-height:1}
-.home-page .tedx-testimonial blockquote{margin:0;color:#273d32;font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.42}
+.home-page .tedx-testimonial-copy{min-width:0}
+.home-page .tedx-testimonial-quote-mark{display:block;height:25px;color:#5c8d56;font-family:Georgia,serif;font-size:45px;line-height:1}
+.home-page .tedx-testimonial blockquote{margin:0;color:#273d32;font-family:var(--serif);font-size:clamp(16px,1.5vw,19px);font-weight:500;line-height:1.55;overflow-wrap:anywhere}
 .home-page .tedx-testimonial-attribution{margin:17px 0 0;color:#20372d;font-size:13px;font-weight:750;line-height:1.5}
 .home-page .tedx-testimonial-attribution span{display:block;margin-top:4px;color:#77857b;font-size:11px;font-weight:500;line-height:1.45}
 .tedx-enquiry-modal[hidden],.tedx-enquiry-form[hidden],.tedx-enquiry-success[hidden]{display:none!important}
@@ -9218,21 +9222,13 @@ body.services-page .curated-canva-carousel__dot[aria-current="true"] {
 .tedx-enquiry-success h3{margin:0 0 10px;color:#20372d;font-size:28px;line-height:1.2}
 .tedx-enquiry-success p{max-width:500px;margin:0 auto 24px;color:#64746b;font-size:16px;line-height:1.65}
 body.tedx-enquiry-open{overflow:hidden}
-@media (max-width: 900px) {
-  .home-page .tedx-coaching-inner{grid-template-columns:minmax(0,1fr);align-items:start;gap:26px}
-  .home-page .tedx-testimonial-carousel{width:min(100%,680px)}
-}
-
 @media (max-width: 700px) {
   .home-page .tedx-coaching-section{padding:48px 20px}
-  .home-page .tedx-coaching-cta{width:100%}
-  .home-page .tedx-testimonial-copy{padding:22px 20px}
-  .home-page .tedx-testimonial blockquote{font-size:17px}
 }
 
 @media (max-width: 560px) {
-  .home-page .tedx-testimonial{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-  .home-page .tedx-testimonial-portrait{width:min(100%,320px);aspect-ratio:1;margin-inline:auto;padding:14px 14px 0}
+  .home-page .tedx-testimonial{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+  .home-page .tedx-testimonial-portrait{width:min(100%,250px);aspect-ratio:1;margin-inline:auto}
   .home-page .tedx-testimonial-portrait img{width:100%;height:100%;min-height:0;object-fit:contain}
 }
 

@@ -128,6 +128,7 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
   if (slides.length < 2) return;
   const controls = carousel.querySelector('[data-testimonial-controls]');
   const count = carousel.querySelector('[data-testimonial-count]');
+  const dots = Array.from(controls.querySelectorAll('[data-testimonial-slide]'));
   const rotation = carousel.querySelector('[data-testimonial-rotation]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
@@ -141,6 +142,10 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
       const inactive = index !== active;
       slide.inert = inactive;
       slide.setAttribute('aria-hidden', String(inactive));
+    });
+    dots.forEach((dot, index) => {
+      if (index === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
     });
     count.textContent = `Testimonial ${active + 1} of ${slides.length}`;
   };
@@ -164,10 +169,10 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
     schedule();
   };
 
-  controls.querySelectorAll('[data-testimonial-direction]').forEach(button => {
-    button.addEventListener('click', () => {
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
       setRotation(false);
-      active = (active + Number(button.dataset.testimonialDirection) + slides.length) % slides.length;
+      active = index;
       count.setAttribute('aria-live', 'polite');
       show();
     });
