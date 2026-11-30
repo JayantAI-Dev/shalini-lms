@@ -88,62 +88,36 @@
 <button aria-label="Next appearances" class="carousel-arrow carousel-next" type="button"><svg aria-hidden="true" class="icon icon-chevron" viewbox="0 0 20 20"><path d="M8.25 5.5 12.75 10l-4.5 4.5"></path></svg></button>
 </div>
 </div>
+<?php
+$appearance_images = [
+    'photo.37d4b95a0f45285b',
+    'photo.f63f4fdfd59be419',
+    'photo.55ffb19fa5f07e27',
+    'photo.58b5c82a1c331696',
+    'photo.46fff289999521e8',
+    'photo.iici-awards',
+    'photo.dubai-fashion-week',
+    'photo.femina-awards',
+    'photo.vizag-jito',
+    'photo.soha-podcast',
+    'photo.educonnect',
+];
+?>
 <div aria-label="Guest appearances" class="appearance-carousel" tabindex="0">
-<article class="appearance-card">
-<div class="appearance-media">
-<img data-fallback="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" decoding="async" loading="lazy" <?php sr_page_content_image_attributes('home', 'photo.37d4b95a0f45285b'); ?>/>
-<span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.1'); ?></span>
-</div>
-<div class="appearance-card-body">
-<div class="appearance-meta"><span>TEDx Guest Appearance</span><span>2023</span></div>
-<h3><?php sr_page_content_text('home', 'appearances.h3.1'); ?></h3>
-<p><?php sr_page_content_text('home', 'appearances.p.2'); ?></p>
-</div>
-</article>
-<article class="appearance-card">
-<div class="appearance-media">
-<img data-fallback="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" decoding="async" loading="lazy" <?php sr_page_content_image_attributes('home', 'photo.f63f4fdfd59be419'); ?>/>
-<span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.2'); ?></span>
-</div>
-<div class="appearance-card-body">
-<div class="appearance-meta"><span>Podcast Guest</span><span>2024</span></div>
-<h3><?php sr_page_content_text('home', 'appearances.h3.2'); ?></h3>
-<p><?php sr_page_content_text('home', 'appearances.p.3'); ?></p>
-</div>
-</article>
-<article class="appearance-card">
-<div class="appearance-media">
-<img data-fallback="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" decoding="async" loading="lazy" <?php sr_page_content_image_attributes('home', 'photo.55ffb19fa5f07e27'); ?>/>
-<span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.3'); ?></span>
-</div>
-<div class="appearance-card-body">
-<div class="appearance-meta"><span>Celebrity &amp; Media Dialogue</span><span>2024</span></div>
-<h3><?php sr_page_content_text('home', 'appearances.h3.3'); ?></h3>
-<p><?php sr_page_content_text('home', 'appearances.p.4'); ?></p>
-</div>
-</article>
-<article class="appearance-card">
-<div class="appearance-media">
-<img data-fallback="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" decoding="async" loading="lazy" <?php sr_page_content_image_attributes('home', 'photo.58b5c82a1c331696'); ?>/>
-<span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.4'); ?></span>
-</div>
-<div class="appearance-card-body">
-<div class="appearance-meta"><span>Guest Talk &amp; Video</span><span>2024</span></div>
-<h3><?php sr_page_content_text('home', 'appearances.h3.4'); ?></h3>
-<p><?php sr_page_content_text('home', 'appearances.p.5'); ?></p>
-</div>
-</article>
-<article class="appearance-card">
-<div class="appearance-media">
-<img data-fallback="<?php echo esc_url(sr_theme_asset('assets/hero-seated.webp')); ?>" decoding="async" loading="lazy" <?php sr_page_content_image_attributes('home', 'photo.46fff289999521e8'); ?>/>
-<span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.5'); ?></span>
-</div>
-<div class="appearance-card-body">
-<div class="appearance-meta"><span>Conclave Panel</span><span>2024</span></div>
-<h3><?php sr_page_content_text('home', 'appearances.h3.5'); ?></h3>
-<p><?php sr_page_content_text('home', 'appearances.p.6'); ?></p>
-</div>
-</article>
+<?php foreach ($appearance_images as $index => $image_key) :
+    $card = $index + 1;
+    ?>
+    <article class="appearance-card">
+        <div class="appearance-media">
+            <img <?php sr_page_content_image_attributes('home', $image_key); ?> decoding="async" loading="lazy" />
+            <span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.' . $card); ?></span>
+        </div>
+        <div class="appearance-card-body">
+            <h3><?php sr_page_content_text('home', 'appearances.h3.' . $card); ?></h3>
+            <p><?php sr_page_content_text('home', 'appearances.p.' . ($card + 1)); ?></p>
+        </div>
+    </article>
+<?php endforeach; ?>
 </div>
 <div aria-label="Choose carousel position" class="carousel-dots">
 <button aria-label="Show slide group 1" class="carousel-dot active" type="button"></button>

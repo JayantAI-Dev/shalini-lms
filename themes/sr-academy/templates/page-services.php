@@ -194,7 +194,7 @@
 
           <article class="call-card styling-card" data-available-duration="60" data-search="personalised colour analysis skin tone undertone contrast colour palette power colours jewellery makeup hair colour guide styling shopping">
             <div class="call-card-media">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-communication-workshop.1'); ?> loading="lazy" decoding="async" width="1300" height="515" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-colour-analysis'); ?> loading="lazy" decoding="async" width="1300" height="515" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
@@ -238,7 +238,7 @@
 
           <article class="call-card styling-card" data-search="personalised occasion styling outfit silhouette recommendations colour jewellery accessory pairing hair makeup special occasion">
             <div class="call-card-media call-card-media-style">
-              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-styling-consultation.1'); ?> loading="lazy" decoding="async" width="1300" height="688" />
+              <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-occasion-styling'); ?> loading="lazy" decoding="async" width="1300" height="688" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
