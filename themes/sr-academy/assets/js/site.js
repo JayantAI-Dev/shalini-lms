@@ -134,7 +134,6 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
   let active = 0;
   let rotating = !reducedMotion.matches;
   let inView = !('IntersectionObserver' in window);
-  let hovered = false;
   let timer;
 
   const show = () => {
@@ -152,13 +151,13 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
 
   const schedule = () => {
     window.clearTimeout(timer);
-    if (rotating && inView && !hovered && !document.hidden) {
+    if (rotating && inView && !document.hidden) {
       timer = window.setTimeout(() => {
         active = (active + 1) % slides.length;
         count.setAttribute('aria-live', 'off');
         show();
         schedule();
-      }, 18000);
+      }, 12000);
     }
   };
 
@@ -171,22 +170,13 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
 
   dots.forEach((dot, index) => {
     dot.addEventListener('click', () => {
-      setRotation(false);
       active = index;
       count.setAttribute('aria-live', 'polite');
       show();
+      schedule();
     });
   });
   rotation.addEventListener('click', () => setRotation(!rotating));
-  carousel.addEventListener('focusin', event => {
-    if (event.target !== rotation) setRotation(false);
-  });
-  carousel.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hovered = true; schedule(); }
-  });
-  carousel.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') { hovered = false; schedule(); }
-  });
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', event => { if (event.matches) setRotation(false); });
   if ('IntersectionObserver' in window) {
