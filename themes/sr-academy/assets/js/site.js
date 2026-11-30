@@ -157,7 +157,7 @@ document.querySelectorAll('[data-tedx-testimonials]').forEach(carousel => {
         count.setAttribute('aria-live', 'off');
         show();
         schedule();
-      }, 12000);
+      }, 5000);
     }
   };
 
