@@ -90,22 +90,21 @@
 </div>
 <?php
 $appearance_images = [
-    'photo.37d4b95a0f45285b',
-    'photo.f63f4fdfd59be419',
-    'photo.55ffb19fa5f07e27',
-    'photo.58b5c82a1c331696',
-    'photo.46fff289999521e8',
-    'photo.iici-awards',
-    'photo.dubai-fashion-week',
-    'photo.femina-awards',
-    'photo.vizag-jito',
-    'photo.soha-podcast',
-    'photo.educonnect',
+    2 => 'photo.f63f4fdfd59be419',
+    1 => 'photo.37d4b95a0f45285b',
+    3 => 'photo.55ffb19fa5f07e27',
+    4 => 'photo.58b5c82a1c331696',
+    5 => 'photo.46fff289999521e8',
+    7 => 'photo.dubai-fashion-week',
+    8 => 'photo.femina-awards',
+    9 => 'photo.vizag-jito',
+    10 => 'photo.soha-podcast',
+    11 => 'photo.educonnect',
+    6 => 'photo.iici-awards',
 ];
 ?>
 <div aria-label="Guest appearances" class="appearance-carousel" tabindex="0">
-<?php foreach ($appearance_images as $index => $image_key) :
-    $card = $index + 1;
+<?php foreach ($appearance_images as $card => $image_key) :
     ?>
     <article class="appearance-card">
         <div class="appearance-media">
@@ -113,6 +112,7 @@ $appearance_images = [
             <span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.' . $card); ?></span>
         </div>
         <div class="appearance-card-body">
+            <div class="appearance-meta"><span><?php sr_page_content_text('home', 'appearances.category.' . $card); ?></span></div>
             <h3><?php sr_page_content_text('home', 'appearances.h3.' . $card); ?></h3>
             <p><?php sr_page_content_text('home', 'appearances.p.' . ($card + 1)); ?></p>
         </div>

@@ -20,6 +20,39 @@
   const flatten = record => (record.modules || []).flatMap((m,i) => m.lessons.map((lesson,j)=>({...lesson,group:i,module:m.title,position:j})));
   const formatMoney = n => '₹' + Number(n).toLocaleString('en-IN');
   const updateUrl = (filename, id) => window.SR_THEME.url(filename+'?course='+encodeURIComponent(id));
+
+  function addPreviewPlayer(frame, {poster, videoFile, title, label}) {
+    const previewAssets = window.SR_THEME.assetBase + 'assets/lms/previews/';
+    const video = el('video', 'lms-preview-real-video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.hidden = true;
+    video.poster = previewAssets + poster;
+    video.setAttribute('aria-label', label);
+    const source = el('source');
+    source.src = previewAssets + videoFile;
+    source.type = 'video/mp4';
+    video.append(source, document.createTextNode('Your browser does not support HTML video.'));
+
+    const cover = el('button', 'lms-preview-cover');
+    cover.type = 'button';
+    cover.setAttribute('aria-label', 'Play ' + title + ' preview');
+    const image = el('img');
+    image.src = video.poster;
+    image.alt = '';
+    image.loading = 'lazy';
+    const play = el('span', 'lms-preview-cover-play', '▶');
+    play.setAttribute('aria-hidden', 'true');
+    cover.append(image, play);
+    cover.addEventListener('click', () => {
+      video.hidden = false;
+      video.focus();
+      cover.remove();
+      video.play().catch(() => {});
+    }, {once: true});
+    frame.replaceChildren(video, cover);
+  }
   // A few course-specific, honest demo learning outcomes and bonus notes.
   const outcomeCopy = {
     speakathon:['Articulate your thoughts more clearly','Use vocal variety with intention','Communicate with clarity & calm','Handle conversations with greater ease','Leave an authentic, lasting impression'],
@@ -237,22 +270,38 @@
       if(previewHeading)previewHeading.innerHTML='A Glimpse Into Your <em>Learning Experience</em>';
       if(previewDescription)previewDescription.textContent='Explore select lesson previews to experience the practical value of the course.';
       const previews=[
-        {title:'Color, Cut & Fit',description:'Explore flattering color palettes, outfit proportions and fit to make more confident style choices.'},
-        {title:'Build a Versatile Capsule Wardrobe',description:'Preview how a 30-piece wardrobe can bring together practical outfits for different occasions.'}
+        {
+          title: 'Your Style is your Identity',
+          description: 'Build a wardrobe that feels authentic and effortless.',
+          points: ['Easy Styling', 'Personal Guidance'],
+          poster: 'style-identity.jpg',
+          videoFile: 'style-identity-excerpt.mp4',
+          clip: '0:19–0:29',
+        },
+        {
+          title: 'Understand your Body Shape',
+          description: 'Learn which silhouettes and fits complement you best.',
+          points: ['Body Analysis', 'Right Fit'],
+          poster: 'body-shape.jpg',
+          videoFile: 'body-shape-excerpt.mp4',
+          clip: '0:15–0:37',
+        },
       ];
       if(previewGrid){
         previewGrid.replaceChildren(...previews.map((preview,i)=>{
           const card=el('article','lms-preview-card');
           const visual=el('div','lms-preview-portrait');
-          const thumbnail=el('img');
-          thumbnail.src=(window.SR_THEME.assetBase + 'assets/lms/previews/')+(i===0?'speak-confidently-thumbnail.jpg':'confident-smile-thumbnail.jpg');
-          thumbnail.alt=i===0?'Speakathon communication course preview thumbnail':'Communication course confidence preview thumbnail';
-          thumbnail.loading='lazy';
-          visual.append(thumbnail);
+          addPreviewPlayer(visual, {...preview, label: preview.title + ' video preview, ' + preview.clip});
           const copy=el('div','lms-preview-copy');
-          copy.append(el('span','lms-eyebrow','POWER DRESSING / STYLING'),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
-          const tags=i===0?['Color Analysis','Right Fit']:['Clear guidance','Practical Tips'];
-          copy.querySelector('.lms-preview-tags').append(...tags.map(text=>el('span','',text)));
+          const tags = el('div', 'lms-preview-tags');
+          tags.append(...preview.points.map(text => el('span', '', text)));
+          copy.append(
+            el('span', 'lms-eyebrow', 'IMAGE STYLING · LESSON ' + (i + 1)),
+            el('h3', '', preview.title),
+            el('p', '', preview.description),
+            tags,
+            el('p', 'lms-preview-clip', 'Video preview · ' + preview.clip)
+          );
           card.append(visual,copy);
           return card;
         }));
@@ -312,20 +361,12 @@
       [...document.querySelectorAll('.lms-preview-card')].slice(0,2).forEach((card,i)=>{
         const frame=card.querySelector('.lms-preview-portrait');
         if (frame) {
-          const video=el('video','lms-preview-real-video');
-          video.controls=true;video.playsInline=true;video.preload='none';video.hidden=true;
-          const imagePath=(window.SR_THEME.assetBase + 'assets/lms/previews/')+(i===0?'speak-confidently-thumbnail.jpg':'confident-smile-thumbnail.jpg');
-          video.poster=imagePath;
-          video.setAttribute('aria-label',i===0?'Day 1 excerpt from 00:26 to 01:05':'Day 4 excerpt from 00:05 to 00:19');
-          const source=el('source');source.src=(window.SR_THEME.assetBase + 'assets/lms/previews/day-0')+(i===0?'1':'4')+'-excerpt.mp4';source.type='video/mp4';
-          video.append(source,document.createTextNode('Your browser does not support HTML video.'));
-          const cover=el('button','lms-preview-cover');cover.type='button';
-          cover.setAttribute('aria-label',i===0?'Play Speak Confidently on Camera preview':'Play Look More Confident preview');
-          const image=el('img');image.src=imagePath;image.alt='';image.loading='lazy';
-          const play=el('span','lms-preview-cover-play','▶');play.setAttribute('aria-hidden','true');
-          cover.append(image,play);
-          cover.addEventListener('click',()=>{cover.remove();video.hidden=false;video.play().catch(()=>{});});
-          frame.replaceChildren(video,cover);
+          addPreviewPlayer(frame, {
+            poster: i === 0 ? 'speak-confidently-thumbnail.jpg' : 'confident-smile-thumbnail.jpg',
+            videoFile: i === 0 ? 'day-01-excerpt.mp4' : 'day-04-excerpt.mp4',
+            title: i === 0 ? 'Speak Confidently on Camera' : 'Look More Confident',
+            label: i === 0 ? 'Day 1 excerpt from 00:26 to 01:05' : 'Day 4 excerpt from 00:05 to 00:19',
+          });
         }
         const title=card.querySelector('h3');if(title)title.textContent=i===0?'Speak Confidently in front of the Camera':'The Easiest Way to Look More Confident';
         const desc=card.querySelector('p');if(desc)desc.textContent=i===0?'Learn a simple exercise that helps you stop overthinking before speaking.':'See how a genuine smile can help you build trust, create stronger first impressions, and connect effortlessly.';
