@@ -8593,7 +8593,7 @@ body.services-page .curated-canva-carousel__dot[aria-current="true"] {
 .lms-shell .lms-hero-visual{position:relative;min-width:0;padding:15px 18px 25px}
 .lms-shell .lms-hero-frame{height:580px;overflow:hidden;border-radius:210px 210px 24px 24px;background:#d7e4d4;box-shadow:0 18px 65px rgba(22,72,39,.13);position:relative}
 .lms-shell .lms-hero-frame>img{height:100%;width:100%;object-fit:cover;object-position:center 20%}
-.lms-shell .lms-hero-frame>img[src$="/courses-red-suit.webp"]{object-position:center 9%}
+.lms-shell .lms-hero-frame>img[src$="/courses-red-suit-large.webp"]{object-position:center 9%}
 .lms-shell .lms-photo-stamp{position:absolute;left:23px;bottom:23px;padding:13px 18px;border-radius:12px;backdrop-filter:blur(9px);background:#ffffffda;font-size:12px;font-weight:750;letter-spacing:.07em}
 .lms-shell .lms-photo-stamp span{font-weight:500;letter-spacing:0;color:#568163}
 .lms-shell .lms-hero-float{display:flex;align-items:center;gap:13px;position:absolute;bottom:4px;right:-7px;padding:13px 17px;background:#fff;border:1px solid #e1ecdf;box-shadow:0 10px 35px #224c3820;border-radius:16px}
