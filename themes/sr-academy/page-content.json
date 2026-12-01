@@ -348,6 +348,7 @@
     "final-banner.a.1": {"section": "Final Banner", "label": "Link text", "type": "html", "default": "Discover your path <span aria-hidden=\"true\">→</span>"},
     "cover.speakathon": {"section": "Course Card Images", "label": "Speakathon catalog image", "type": "image", "default": "assets/brand-photos/catalog-speakathon.webp", "alt": "Shalini speaking to camera in a studio"},
     "cover.power-dressing": {"section": "Course Card Images", "label": "Power Dressing catalog image", "type": "image", "default": "assets/brand-photos/catalog-power-dressing.webp", "alt": "Shalini in a tailored ivory blazer"},
+    "includes.power-dressing": {"section": "Course Card Details", "label": "Power Dressing card bullet points (one per line)", "type": "textarea", "default": "7 Curated Modules\n25 Expert-Led Lessons\nBite-Sized 4–5 Minute Videos\nExclusive Study Resources"},
     "cover.dining-etiquette": {"section": "Course Card Images", "label": "Dining Etiquette catalog image", "type": "image", "default": "assets/brand-photos/catalog-dining-etiquette.webp", "alt": "Shalini at a fine-dining table"},
     "cover.power-bundle": {"section": "Course Card Images", "label": "Power Bundle catalog image", "type": "image", "default": "assets/brand-photos/catalog-power-bundle.webp", "alt": "Shalini in a tailored green blazer"}
   },

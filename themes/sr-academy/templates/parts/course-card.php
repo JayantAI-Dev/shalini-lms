@@ -16,7 +16,12 @@ $sr_live_check = $sr_available && function_exists('sr_lms_live_payment_check_act
 $sr_course_query = '?course=' . rawurlencode($sr_slug) . ($sr_live_check ? '&checkout_check=1' : '');
 $sr_detail_url = sr_theme_url('lms-course.html' . $sr_course_query);
 $sr_request_url = sr_theme_url('package-enroll.html' . $sr_course_query);
-$sr_inclusions = $sr_course['includes'] ?? [];
+$sr_inclusions_key = 'includes.' . $sr_slug;
+$sr_inclusions_default = sr_page_content_fields('courses')[$sr_inclusions_key]['default'] ?? null;
+$sr_inclusions_text = sr_page_content_override('courses', $sr_inclusions_key) ?? $sr_inclusions_default;
+$sr_inclusions = $sr_inclusions_text === null
+    ? ($sr_course['includes'] ?? [])
+    : preg_split('/\R/', trim($sr_inclusions_text), -1, PREG_SPLIT_NO_EMPTY);
 if (!in_array('Online Sessions', $sr_inclusions, true)) {
     $sr_inclusions[] = 'Online Sessions';
 }
