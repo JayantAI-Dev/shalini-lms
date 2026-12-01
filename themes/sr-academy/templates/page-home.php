@@ -277,7 +277,7 @@ $appearance_images = [
 <div aria-label="Flagship services" class="services-grid" id="flagship-services" tabindex="0"><article class="service-card communication-call-card">
 <div class="service-card-media">
 <img <?php sr_page_content_image_attributes('home', 'services.image-56b26a931fb35180.1'); ?> loading="lazy"/>
-<span class="online-sessions-badge">Online Sessions</span>
+<span class="online-sessions-badge">Online Session</span>
 </div>
 <div class="service-topline">
 <span aria-hidden="true" class="service-icon-box">
@@ -315,7 +315,7 @@ $appearance_images = [
 <article class="service-card styling-consultation-card styling-card home-white-card">
 <div class="service-card-media">
 <img <?php sr_page_content_image_attributes('home', 'services.image-5d58cea5b7e5b51a.1'); ?> loading="lazy"/>
-<span class="online-sessions-badge">Online Sessions</span>
+<span class="online-sessions-badge">Online Session</span>
 </div>
 <div class="service-topline">
 <span aria-hidden="true" class="service-icon-box">
@@ -353,7 +353,7 @@ $appearance_images = [
 <article class="service-card styling-card home-consultation-card home-light-green-card">
 <div class="service-card-media">
 <img <?php sr_page_content_image_attributes('home', 'services.image-communication-workshop.1'); ?> loading="lazy" width="1300" height="515" />
-<span class="online-sessions-badge">Online Sessions</span>
+<span class="online-sessions-badge">Online Session</span>
 </div>
 <div class="service-topline"><span aria-hidden="true" class="service-icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="9" cy="9" r="1.2"></circle><circle cx="15" cy="9" r="1.2"></circle><circle cx="9" cy="15" r="1.2"></circle><circle cx="15" cy="15" r="1.2"></circle></svg></span><span class="service-badge service-badge-match"><?php sr_page_content_text('home', 'services.span.3'); ?></span></div>
 <h3><?php sr_page_content_text('home', 'services.h3.3'); ?></h3>
@@ -366,7 +366,7 @@ $appearance_images = [
 <article class="service-card styling-card home-consultation-card home-light-green-card">
 <div class="service-card-media">
 <img <?php sr_page_content_image_attributes('home', 'services.image-styling-consultation.1'); ?> loading="lazy" width="1300" height="688" />
-<span class="online-sessions-badge">Online Sessions</span>
+<span class="online-sessions-badge">Online Session</span>
 </div>
 <div class="service-topline"><span aria-hidden="true" class="service-icon-box"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.4L16.5 8l-3.4 1.4L12 13l-1.1-3.6L7.5 8l3.4-1.6L12 3Z"></path><path d="m18.5 12 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path><path d="m6 13 1 2.8 2.8 1L7 18l-1 2.8L5 18l-2.8-1L5 15.8 6 13Z"></path></svg></span><span class="service-badge service-badge-match"><?php sr_page_content_text('home', 'services.span.4'); ?></span></div>
 <h3><?php sr_page_content_text('home', 'services.h3.4'); ?></h3>

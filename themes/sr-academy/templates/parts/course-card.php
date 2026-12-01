@@ -22,8 +22,8 @@ $sr_inclusions_text = sr_page_content_override('courses', $sr_inclusions_key) ??
 $sr_inclusions = $sr_inclusions_text === null
     ? ($sr_course['includes'] ?? [])
     : preg_split('/\R/', trim($sr_inclusions_text), -1, PREG_SPLIT_NO_EMPTY);
-if (!in_array('Online Sessions', $sr_inclusions, true)) {
-    $sr_inclusions[] = 'Online Sessions';
+if (!in_array('Online Course', $sr_inclusions, true)) {
+    $sr_inclusions[] = 'Online Course';
 }
 ?>
 <article class="learning-card lms-course-tile <?php echo esc_attr($sr_card_class); ?>" data-course="<?php echo esc_attr($sr_slug); ?>" data-category="<?php echo esc_attr($sr_category); ?>" data-search="<?php echo esc_attr($sr_course['title'] . ' ' . $sr_course['description'] . ' ' . implode(' ', $sr_course['tags'] ?? [])); ?>">
