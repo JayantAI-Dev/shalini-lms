@@ -1216,24 +1216,6 @@ a {
   transform: scale(1.02);
 }
 
-.appearance-badge {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  max-width: calc(100% - 24px);
-  padding: 5px 9px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(226, 214, 199, 0.8);
-  border-radius: 4px;
-  color: #504940;
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 1.1;
-}
-
 .appearance-card-body {
   height: 153px;
   padding: 17px 16px 15px;

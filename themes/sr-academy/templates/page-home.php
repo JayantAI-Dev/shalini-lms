@@ -109,7 +109,6 @@ $appearance_images = [
     <article class="appearance-card">
         <div class="appearance-media">
             <img <?php sr_page_content_image_attributes('home', $image_key); ?> decoding="async" loading="lazy" />
-            <span class="appearance-badge"><?php sr_page_content_text('home', 'appearances.span.' . $card); ?></span>
         </div>
         <div class="appearance-card-body">
             <div class="appearance-meta"><span><?php sr_page_content_text('home', 'appearances.category.' . $card); ?></span></div>
