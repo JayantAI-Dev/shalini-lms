@@ -5,7 +5,7 @@
     "hero.span.1": {"section": "Hero", "label": "Label", "type": "text", "default": "OFFICIAL PLATFORM"},
     "hero.span.2": {"section": "Hero", "label": "Label", "type": "text", "default": "2x TEDx Speaker & Coach"},
     "hero.h1.1": {"section": "Hero", "label": "Page title", "type": "html", "default": "SHALINI <em>RATHOD</em>"},
-    "hero.p.2": {"section": "Hero", "label": "Text", "type": "html", "default": "2x TEDx Speaker | Confidence &amp; communication coach | image consultant |<br class=\"desktop-break\"/> celebrity stylist"},
+    "hero.p.2": {"section": "Hero", "label": "Text", "type": "html", "default": "2x TEDx Speaker | Confidence &amp; communication coach | Image consultant |<br class=\"desktop-break\"/> Celebrity stylist"},
     "impact.h2.1": {"section": "Impact", "label": "Section heading", "type": "html", "default": "IMPACT &amp; <em>COMMUNITY</em> AT A GLANCE"},
     "impact.p.1": {"section": "Impact", "label": "Text", "type": "text", "default": "People Built Confidence & Presence"},
     "impact.p.2": {"section": "Impact", "label": "Text", "type": "text", "default": "Global Online Community"},
