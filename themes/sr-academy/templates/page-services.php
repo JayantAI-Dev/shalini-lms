@@ -106,6 +106,7 @@
             <div class="call-card-media">
               <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-communication-workshop.1'); ?> loading="lazy" decoding="async" width="1300" height="515" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
+              <span class="online-sessions-badge">Online Sessions</span>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
@@ -151,6 +152,7 @@
             <div class="call-card-media call-card-media-style">
               <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-styling-consultation.1'); ?> loading="lazy" decoding="async" width="1300" height="688" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
+              <span class="online-sessions-badge">Online Sessions</span>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
@@ -196,6 +198,7 @@
             <div class="call-card-media">
               <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/communication-workshop.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-colour-analysis'); ?> loading="lazy" decoding="async" width="1300" height="515" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
+              <span class="online-sessions-badge">Online Sessions</span>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
@@ -240,6 +243,7 @@
             <div class="call-card-media call-card-media-style">
               <img data-fallback="<?php echo esc_url(sr_theme_asset('assets/services/styling-consultation.webp')); ?>" <?php sr_page_content_image_attributes('services', 'calls.image-occasion-styling'); ?> loading="lazy" decoding="async" width="1300" height="688" />
               <div class="call-card-media-gradient" aria-hidden="true"></div>
+              <span class="online-sessions-badge">Online Sessions</span>
               <span class="call-duration-badge">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.1"/><path d="M10 6.6v3.8l2.5 1.45"/></svg>
                 <span data-duration-label>60min</span>
@@ -292,6 +296,7 @@
           <div class="packages-grid" data-service-category="packages">
             <article class="package-card" data-search="communication skills confidence makeover speaking whatsapp voice feedback speech analysis drills speakathon executive speaker playbook">
               <div class="package-card-media package-card-media-canva">
+                <span class="online-sessions-badge">Online Sessions</span>
                 <div class="canva-slide-viewport">
                   <div class="confidence-slide-carousel" data-confidence-carousel role="region" aria-label="Speak with Confidence slides" tabindex="0">
                     <img class="confidence-slide-image" data-confidence-slide <?php sr_page_content_image_attributes('services', 'packages.image-slide-01.1'); ?> width="1920" height="1080" fetchpriority="high" decoding="async">
@@ -339,6 +344,7 @@
 
             <article class="package-card styling-card" data-search="image styling makeover color analysis face shape body proportions closet edits wardrobe audit makeup signature style booklet">
               <div class="package-card-media package-card-media-canva">
+                <span class="online-sessions-badge">Online Sessions</span>
                 <div class="canva-slide-viewport">
                   <div class="confidence-slide-carousel" data-confidence-carousel data-slide-directory="<?php echo esc_url(sr_theme_asset('assets/style-transformation')); ?>" data-slide-title="Shalini’s Style Transformation" role="region" aria-label="Shalini’s Style Transformation slides" tabindex="0">
                     <img class="confidence-slide-image" data-confidence-slide <?php sr_page_content_image_attributes('services', 'packages.image-slide-01.2'); ?> width="1920" height="1080" loading="lazy" decoding="async">

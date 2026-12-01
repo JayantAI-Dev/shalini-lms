@@ -1850,6 +1850,26 @@ a {
   letter-spacing: .09em;
   text-transform: uppercase;
 }
+.online-sessions-badge {
+  position: absolute;
+  inset-block-start: 13px;
+  inset-inline-start: 13px;
+  z-index: 3;
+  padding: 6px 9px;
+  border: 1px solid #d1e3ca;
+  border-radius: 5px;
+  background: #e5f0df;
+  color: #194c3b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.service-card-media .online-sessions-badge {
+  inset-inline-start: auto;
+  inset-inline-end: 13px;
+}
 .speakathon-course-card {
   overflow: hidden;
   padding-top: 24px;
