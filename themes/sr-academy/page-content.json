@@ -352,7 +352,10 @@
     "cover.power-bundle": {"section": "Course Card Images", "label": "Power Bundle catalog image", "type": "image", "default": "assets/brand-photos/catalog-power-bundle.webp", "alt": "Shalini in a tailored green blazer"}
   },
   "course": {
-    "certificate.image-speakathon-certificate.1": {"section": "Certificate", "label": "Certificate of completion template for the 21-Day Speakathon Challenge from Shalini Rathod Academy", "type": "image", "default": "assets/brand-photos/speakathon-certificate-preview.webp", "alt": "Certificate of completion template for the 21-Day Speakathon Challenge from Shalini Rathod Academy"},
+    "certificate.image-speakathon-certificate.1": {"section": "Certificate", "label": "Speakathon certificate example", "type": "image", "default": "assets/lms/certificates/speakathon-example.jpg", "alt": "Example of a completed Communication Skills certificate"},
+    "certificate.image-power-dressing": {"section": "Certificate", "label": "Power Dressing certificate example", "type": "image", "default": "assets/lms/certificates/power-dressing-example.jpg", "alt": "Example of a completed Image Styling certificate"},
+    "includes.speakathon": {"section": "What’s Included", "label": "Speakathon inclusions (one per line)", "type": "textarea", "default": "21 challenge videos and their corresponding PDFs\nPersonal feedback from Shalini\nPrintable Study Materials\nCertificate on Completion\n30-min Free 1:1 Call (worth ₹3,750)"},
+    "includes.power-dressing": {"section": "What’s Included", "label": "Power Dressing inclusions (one per line)", "type": "textarea", "default": "4.9-Star Learner Rating\n7 Curated Modules\n25 Expert-Led Lessons\nBite-Sized 4–5 Minute Videos\nExclusive Study Resources\nComplimentary 1:1 Styling Session"},
     "lms.span.1": {"section": "Takeaways & Bonuses", "label": "Label", "type": "text", "default": "YOUR TAKEAWAYS"},
     "lms.h2.1": {"section": "Takeaways & Bonuses", "label": "Section heading", "type": "html", "default": "Transform the Way <em>You Communicate</em>"},
     "lms.span.2": {"section": "Takeaways & Bonuses", "label": "Label", "type": "text", "default": "EXTRA LEARNING VALUE"},

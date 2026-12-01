@@ -114,8 +114,6 @@
   // Dedicated course pages share one template; the content is unique per selected course.
   if ($('#lms-detail-title')) {
     if(!course)return;
-    const certificateSection=$('#lms-certificate');
-    if(certificateSection)certificateSection.hidden=!['speakathon','power-dressing'].includes(slug);
     document.title=course.title+' | Shalini Rathod Academy';
     const canonicalUrl=updateUrl('lms-course.html',slug);
     const courseImage=$('#lms-detail-photo');
@@ -239,30 +237,6 @@
           'Complimentary 1:1 Styling Session'
         ].map(text=>el('span','',text)));
       }
-      const certificateCopy=certificateSection?.querySelector('.lms-certificate-copy');
-      if(certificateCopy){
-        const certificateTitle=certificateCopy.querySelector('h2');
-        const certificateDescription=certificateCopy.querySelector('p');
-        const certificatePoints=certificateCopy.querySelector('.lms-certificate-points');
-        if(certificateTitle)certificateTitle.innerHTML='Acknowledging Your Eye for <em>Personal Style</em>';
-        if(certificateDescription)certificateDescription.textContent='Complete your learning journey with a certificate recognising your expertise in image styling.';
-        if(certificatePoints)certificatePoints.replaceChildren(...['Personalised with your name','Course and completion date included','Print or save as a PDF'].map(text=>el('li','',text)));
-      }
-      const certificateImage=certificateSection?.querySelector('.lms-certificate-preview');
-      if(certificateImage){
-        certificateImage.hidden=false;
-        const certificateImg=certificateImage.querySelector('img');
-        if(certificateImg){
-          certificateImg.src=(window.SR_THEME.assetBase + 'assets/lms/power-dressing-certificate.png');
-          certificateImg.alt='Power Dressing / Styling certificate of completion from Shalini Rathod Academy';
-          certificateImg.width=1483;
-          certificateImg.height=1061;
-        }
-        const certificateGrid=certificateSection.querySelector('.lms-certificate-grid');
-        if(certificateGrid)certificateGrid.style.gridTemplateColumns='';
-      }
-      const certificateCta=$('#lms-certificate-cta');
-      if(certificateCta && !isEnrolled)certificateCta.innerHTML='Start Power Dressing / Styling <span aria-hidden="true">→</span>';
       const previewSection=$('#lms-previews');
       const previewHeading=previewSection?.querySelector('.lms-section-heading h2');
       const previewDescription=previewSection?.querySelector('.lms-section-heading p');
@@ -378,7 +352,6 @@
       });
     }
 
-    const ul=$('#lms-inclusions');(course.includes||[]).forEach(x=>ul.append(el('li','',x)));
     const benefits=$('#lms-outcomes');(outcomeCopy[slug]||[]).forEach((x,i)=>{
       const item=el('div');const rawPhrases=(outcomeEmphasis[slug]||[])[i];const phrases=Array.isArray(rawPhrases)?rawPhrases:rawPhrases?[rawPhrases]:[];
       let cursor=0;
