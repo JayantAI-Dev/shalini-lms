@@ -1,8 +1,35 @@
 <?php defined('ABSPATH') || exit; ?><!doctype html>
 <html <?php language_attributes(); ?>>
-<head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php wp_head(); ?></head>
+<?php
+$meta_pixel_enabled = in_array(wp_parse_url(home_url('/'), PHP_URL_HOST), ['shalinirathod.in', 'www.shalinirathod.in'], true)
+    && in_array(sr_theme_slug(), ['home', 'about', 'services', 'contact', 'courses', 'course'], true);
+?>
+<head>
+<meta charset="<?php bloginfo('charset'); ?>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<?php if ($meta_pixel_enabled) : ?>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '266293019844779');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<?php endif; ?>
+<?php wp_head(); ?>
+</head>
 <body <?php body_class(); ?> data-lms-page="<?php echo esc_attr(sr_theme_slug() === 'learn' ? 'academy-player' : sr_theme_slug()); ?>">
 <?php wp_body_open(); ?>
+<?php if ($meta_pixel_enabled) : ?>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=266293019844779&amp;ev=PageView&amp;noscript=1"></noscript>
+<?php endif; ?>
 <?php if (in_array(sr_theme_slug(), ['student-portal','dashboard'], true)) : ?>
 <a class="sr-skip-link" href="#main-content">Skip to content</a>
 <header class="sr-student-header"><a class="sr-student-brand" href="<?php echo esc_url(home_url('/')); ?>">SHALINI RATHOD <span>ACADEMY</span></a><nav aria-label="Student navigation"><a href="<?php echo esc_url(sr_theme_url('lms.html')); ?>">Explore courses</a><a class="sr-student-nav-cta" href="<?php echo esc_url(is_user_logged_in() ? sr_theme_url('dashboard.html') : sr_theme_url('lms-auth.html')); ?>"><?php echo is_user_logged_in() ? 'My learning' : 'Student sign in'; ?></a></nav></header>
